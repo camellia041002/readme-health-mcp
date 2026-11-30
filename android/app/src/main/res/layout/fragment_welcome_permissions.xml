@@ -5,7 +5,9 @@
     android:fillViewport="true"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:background="@color/heartbeat_background"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,38 +19,39 @@
             android:id="@+id/permissions_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="28dp"
             android:text="@string/first_start_permissions_title"
             android:textAlignment="center"
-            android:textSize="30sp" />
+            android:textColor="@color/heartbeat_charcoal"
+            android:textSize="28sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/first_start_permissions_desc"
+            android:layout_marginTop="12dp"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/readme_permissions_desc"
             android:textAlignment="center"
-            android:textSize="20sp" />
+            android:textColor="@color/heartbeat_dim"
+            android:textSize="16sp" />
 
-        <Button
-            android:id="@+id/button_do_not_ask_again"
-            android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/first_start_permissions_do_not_ask_again" />
-
-        <Button
-            android:id="@+id/button_request_all"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/first_start_permissions_request_all_button" />
+            android:layout_marginTop="10dp"
+            android:background="@color/heartbeat_panel"
+            android:padding="14dp"
+            android:text="@string/readme_permissions_note"
+            android:textColor="@color/heartbeat_charcoal"
+            android:textSize="14sp" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/permissions_list"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
             android:nestedScrollingEnabled="false" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

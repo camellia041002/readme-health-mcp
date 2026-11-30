@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="application_name_generic">Gadgetbridge</string>
-    <string name="title_activity_controlcenter_generic">Gadgetbridge</string>
+    <string name="application_name_generic">ReadMe</string>
+    <string name="title_activity_controlcenter_generic">ReadMe</string>
     <string name="action_settings">Seadistused</string>
     <string name="action_debug">Silumine</string>
     <string name="action_quit">Välju</string>
@@ -39,42 +39,42 @@
     <string name="app_move_to_top">Liiguta kõige üles</string>
     <string name="title_activity_fw_app_insaller">Püsivara/rakenduse paigaldaja</string>
     <string name="fw_upgrade_notice">Olete installeerimas püsivara %s.</string>
-    <string name="fw_upgrade_notice_amazfitbip">Olete installimas %s püsivara enda Amazfit Bip\'ile. 
-\n 
+    <string name="fw_upgrade_notice_amazfitbip">Olete installimas %s püsivara enda Amazfit Bip\'ile.
+\n
 \nPaigalda .fw fail ja seejärel .res fail ning lõpuks .gps fail. Teie kell taaskäivitub pärast .fw faili paigaldust.
 \n
-\nMärkus: .res ja .gps faili ei pea paigaldama, kui tegu on samade failidega, mis olid eelmisel uuendusel. 
-\n 
+\nMärkus: .res ja .gps faili ei pea paigaldama, kui tegu on samade failidega, mis olid eelmisel uuendusel.
+\n
 \nJÄTKATE OMAL RIISIKOL!</string>
-    <string name="fw_upgrade_notice_amazfitcor">Olete paigaldamas %s püsivara enda Amazfit Cor\'ile. 
-\n 
-\nPalun veenduge, et enne paigaldate .fw faili ja pärast seda .res faili. Teie kell taaskäivitub pärast .fw faili paigaldust. 
-\n 
-\nMärkus: .res faili ei pea paigaldama kui tegu on sama failiga, mis eelmisel uuendusel. 
-\n 
+    <string name="fw_upgrade_notice_amazfitcor">Olete paigaldamas %s püsivara enda Amazfit Cor\'ile.
+\n
+\nPalun veenduge, et enne paigaldate .fw faili ja pärast seda .res faili. Teie kell taaskäivitub pärast .fw faili paigaldust.
+\n
+\nMärkus: .res faili ei pea paigaldama kui tegu on sama failiga, mis eelmisel uuendusel.
+\n
 \nJÄTKATE OMAL RIISIKOL!</string>
     <string name="fw_multi_upgrade_notice">Oled paigaldamas %1$s ja %2$s püsivara selle asemel, mis praegu sinu Mi Bandis kasutusel on.</string>
-    <string name="miband_firmware_known">See püsivara on testitud ja on teadaolevalt sobiv koos Gadgetbridge\'iga kasutamiseks.</string>
-    <string name="miband_firmware_unknown_warning">See püsivara on testimata ja ei pruugi olla Gadgetbridge\'iga ühilduv. 
-\n 
+    <string name="miband_firmware_known">See püsivara on testitud ja on teadaolevalt sobiv koos ReadMe\'iga kasutamiseks.</string>
+    <string name="miband_firmware_unknown_warning">See püsivara on testimata ja ei pruugi olla ReadMe\'iga ühilduv.
+\n
 \nEi soovita seda teie Mi Bandile paigaldada!</string>
     <string name="title_activity_settings">Seaded</string>
     <string name="pref_header_general">Üldised seaded</string>
-    <string name="pref_title_general_autoconnectonbluetooth">Bluetoothi sisselülitamisel loo ühendus Gadgetbridge\'i seadme(te)ga</string>
+    <string name="pref_title_general_autoconnectonbluetooth">Bluetoothi sisselülitamisel loo ühendus ReadMe\'i seadme(te)ga</string>
     <string name="pref_title_general_autostartonboot">Käivitu automaatselt</string>
     <string name="pref_title_general_autoreconnect">Taasühendu automaatselt</string>
     <string name="pref_title_audio_player">Eelistatud heli mängija</string>
     <string name="pref_default">Vaikeväärtus</string>
     <string name="pref_header_datetime">Kuupäev ja kellaaeg</string>
     <string name="pref_title_datetime_syctimeonconnect">Sünkrooni aega</string>
-    <string name="pref_summary_datetime_syctimeonconnect">Sünkrooni kellaaeg Gadgetbridge seadme(te)ga ühendumise ajal, samuti siis kui Androidi seadmes aeg või ajavöönd muutub ning samuti perioodiliselt</string>
-    <string name="miband_firmware_suggest_whitelist">Kui te siiski soovite jätkata ja seade jätkab tööd ka hiljem palun andke Gadgetbridge\'i arendajatele teada, et nad lisaksid %s versiooni toetatud püsivarade nimekirja.</string>
+    <string name="pref_summary_datetime_syctimeonconnect">Sünkrooni kellaaeg ReadMe seadme(te)ga ühendumise ajal, samuti siis kui Androidi seadmes aeg või ajavöönd muutub ning samuti perioodiliselt</string>
+    <string name="miband_firmware_suggest_whitelist">Kui te siiski soovite jätkata ja seade jätkab tööd ka hiljem palun andke ReadMe\'i arendajatele teada, et nad lisaksid %s versiooni toetatud püsivarade nimekirja.</string>
     <string name="pref_title_charts_swipe">Luba viiped vasakule/paremale graafikute vaates</string>
     <string name="pref_title_theme">Kujundus</string>
     <string name="pref_theme_light">Hele kujundus</string>
     <string name="pref_theme_dark">Tume kujundus</string>
     <string name="pref_title_language">Keel</string>
-    <string name="pref_title_minimize_priority">Peida Gadgetbridge\'i teavitus</string>
+    <string name="pref_title_minimize_priority">Peida ReadMe\'i teavitus</string>
     <string name="pref_header_notifications">Teavitused</string>
     <string name="pref_title_notifications_repetitions">Korduseid</string>
     <string name="pref_title_notifications_call">Telefonikõned</string>
@@ -115,12 +115,12 @@
     <string name="controlcenter_calibrate_device">Kalibreeri seade</string>
     <string name="blacklist_all_for_notifications">Lisa kõikide nende teatised musta nimekirja</string>
     <string name="whitelist_all_for_notifications">Lisa kõikide nende teatised valgesse nimekirja</string>
-    <string name="fw_upgrade_notice_miband3">Te kavatsete installida %s püsivara enda Mi Band 3le. 
-\n 
-\nVeenduge, et installite .fw faili ja seejärel .res fail. Kell taaskäivitub pärast .fw faili installimist. 
-\n 
-\nMärkus: Sa ei pea installima .res faili kui see on täpselt sama, mis eelnevalt installitud. 
-\n 
+    <string name="fw_upgrade_notice_miband3">Te kavatsete installida %s püsivara enda Mi Band 3le.
+\n
+\nVeenduge, et installite .fw faili ja seejärel .res fail. Kell taaskäivitub pärast .fw faili installimist.
+\n
+\nMärkus: Sa ei pea installima .res faili kui see on täpselt sama, mis eelnevalt installitud.
+\n
 \nJÄTKATE OMAL RIISIKOL!</string>
     <string name="pref_title_canned_messages_dismisscall">Kõne hargile panek</string>
     <string name="pref_title_pebble_sync_morpheuz">Sünkrooni Morpheuz</string>
@@ -164,7 +164,7 @@
     <string name="controlcenter_change_led_color">Muuda LED-i värvi</string>
     <string name="controlcenter_change_fm_frequency">Muuda FM-sagedust</string>
     <string name="debugactivity_really_factoryreset_title">Kas taastada algseaded\?</string>
-    <string name="debugactivity_really_factoryreset">Algseadete taastamine kustutab kõik andmed ühendatud seadmetest endist (kui võimalik). Xiaomi/Huami seadmed muudavad ka Bluetooth MAC aadressi ja Gadgetbridge tuvastab need edaspidi uute seadmetena.</string>
+    <string name="debugactivity_really_factoryreset">Algseadete taastamine kustutab kõik andmed ühendatud seadmetest endist (kui võimalik). Xiaomi/Huami seadmed muudavad ka Bluetooth MAC aadressi ja ReadMe tuvastab need edaspidi uute seadmetena.</string>
     <string name="pref_title_support_voip_calls">Luba VoIP rakenduse kõned</string>
     <string name="pref_title_rtl">Paremalt vasakule</string>
     <string name="pref_summary_rtl">Luba see, kui seade ei saa kuvada paremalt vasakule keeli</string>
@@ -229,7 +229,7 @@
     <string name="_unknown_">(teadmata)</string>
     <string name="test">Test</string>
     <string name="test_notification">Testi märguande</string>
-    <string name="this_is_a_test_notification_from_gadgetbridge">See on Gadgetbridge test teavitus</string>
+    <string name="this_is_a_test_notification_from_gadgetbridge">See on ReadMe test teavitus</string>
     <string name="bluetooth_is_not_supported_">Bluetooth ei ole toetatud.</string>
     <string name="bluetooth_is_disabled_">Bluetooth on keelatud.</string>
     <string name="tap_connected_device_for_app_mananger">Puuduta rakenduste halduri jaoks ühendatud seadet</string>
@@ -237,7 +237,7 @@
     <string name="tap_connected_device_for_vibration">Puuduta ühendatud seadet värina tekitamiseks</string>
     <string name="tap_a_device_to_connect">Puuduta seadet, et ühendada</string>
     <string name="cannot_connect_bt_address_invalid_">Ei saa ühendust. Vigane bluetooth aadress\?</string>
-    <string name="gadgetbridge_running_generic">Gadgetbridge töötab</string>
+    <string name="gadgetbridge_running_generic">ReadMe töötab</string>
     <string name="installing_binary_d_d">Binaarfaili %1$d/%2$d paigaldamine</string>
     <string name="installation_failed_">Paigaldamine nurjus</string>
     <string name="installation_successful">Paigaldatud</string>
@@ -330,7 +330,7 @@
     <string name="miband_prefs_fitness_goal">Päevane sammude eesmärk</string>
     <string name="controlcenter_start_activitymonitor">Sinu aktiivsus</string>
     <string name="notif_battery_low_title">Nutiseadme aku laetuse tase on madal!</string>
-    <string name="notif_battery_low_bigtext_last_charge_time">Viimane laadimine: %s 
+    <string name="notif_battery_low_bigtext_last_charge_time">Viimane laadimine: %s
 \n</string>
     <string name="notif_battery_low_bigtext_number_of_charges">Laadimiste arv: %s</string>
     <string name="sleepchart_your_sleep">Uni</string>
@@ -446,35 +446,35 @@
     <string name="pref_chart_heartrate_color_orange">Oraanž</string>
     <string name="pref_title_chart_heartrate_color">Pulsi värv</string>
     <string name="controlcenter_set_alias">Sea kuvatav nimi</string>
-    <string name="fw_upgrade_notice_amazfitgts">Olete installimas %s püsivara enda Amazfit Bip\'ile. 
-\n 
-\nPaigalda .fw fail ja seejärel .res fail ning lõpuks .gps fail. Teie kell taaskäivitub pärast .fw faili paigaldust. 
-\n 
-\nMärkus: .res ja .gps faili ei pea paigaldama, kui tegu on samade failidega, mis olid eelmisel uuendusel. 
-\n 
+    <string name="fw_upgrade_notice_amazfitgts">Olete installimas %s püsivara enda Amazfit Bip\'ile.
+\n
+\nPaigalda .fw fail ja seejärel .res fail ning lõpuks .gps fail. Teie kell taaskäivitub pärast .fw faili paigaldust.
+\n
+\nMärkus: .res ja .gps faili ei pea paigaldama, kui tegu on samade failidega, mis olid eelmisel uuendusel.
+\n
 \nJÄTKATE OMAL VASTUTUSEL!</string>
-    <string name="fw_upgrade_notice_amazfitgtr">Olete installimas %s püsivara enda Amazfit Bip\'ile. 
-\n 
-\nPaigalda .fw fail ja seejärel .res fail ning lõpuks .gps fail. Teie kell taaskäivitub pärast .fw faili paigaldust. 
-\n 
-\nMärkus: .res ja .gps faili ei pea paigaldama, kui tegu on samade failidega, mis olid eelmisel uuendusel. 
-\n 
+    <string name="fw_upgrade_notice_amazfitgtr">Olete installimas %s püsivara enda Amazfit Bip\'ile.
+\n
+\nPaigalda .fw fail ja seejärel .res fail ning lõpuks .gps fail. Teie kell taaskäivitub pärast .fw faili paigaldust.
+\n
+\nMärkus: .res ja .gps faili ei pea paigaldama, kui tegu on samade failidega, mis olid eelmisel uuendusel.
+\n
 \nJÄTKATE OMAL VASTUTUSEL!</string>
     <string name="fw_upgrade_notice_amazfitcor2">Olete paigaldamas %s püsivara enda Amazfit Cor 2-le. \n \nPalun veenduge, et enne paigaldate .fw faili ja pärast seda .res faili. Teie kell taaskäivitub pärast .fw faili paigaldust. \n \nMärkus: .res faili ei pea paigaldama kui tegu on sama failiga, mis eelmisel uuendusel. \n \nJÄTKATE OMAL VASTUTUSEL! \n \nTÄIESTI TESTIMATA, ILMSELT PEATE INSTALEERIMA BEATS_W PÜSIVARA, KUI TEIE SEADME NIMI ON \"Amazfit Band 2\"</string>
-    <string name="fw_upgrade_notice_amazfitbip_lite">Olete paigaldamas %s püsivara enda Amazfit Bip Lite\'ile. 
-\n 
-\nPalun veenduge, et enne paigaldate .fw faili ja pärast seda .res faili. Teie kell taaskäivitub pärast .fw faili paigaldust. 
-\n 
-\nMärkus: .res faili ei pea paigaldama kui tegu on sama failiga, mis eelmisel uuendusel. 
-\n 
+    <string name="fw_upgrade_notice_amazfitbip_lite">Olete paigaldamas %s püsivara enda Amazfit Bip Lite\'ile.
+\n
+\nPalun veenduge, et enne paigaldate .fw faili ja pärast seda .res faili. Teie kell taaskäivitub pärast .fw faili paigaldust.
+\n
+\nMärkus: .res faili ei pea paigaldama kui tegu on sama failiga, mis eelmisel uuendusel.
+\n
 \nJÄTKATE OMAL VASTUTUSEL!</string>
     <string name="pref_theme_system">Süsteemi kujundus</string>
     <string name="pref_rtl_max_line_length_summary">Muuda paremalt-vasakule keelte puhul teksti reapikkust</string>
-    <string name="fw_upgrade_notice_miband4">Olete installimas %s püsivara enda Mi Band 4\'ile. 
-\n 
-\nVeenduge, et installida .fw faili ja pärast seda .res faili. Teie bänd taaskäivitub pärast .fw faili installimist. 
+    <string name="fw_upgrade_notice_miband4">Olete installimas %s püsivara enda Mi Band 4\'ile.
 \n
-\nMärkus: sa ei pea installima .res, kui see on täpselt sama, mis varem installeeritud. 
+\nVeenduge, et installida .fw faili ja pärast seda .res faili. Teie bänd taaskäivitub pärast .fw faili installimist.
+\n
+\nMärkus: sa ei pea installima .res, kui see on täpselt sama, mis varem installeeritud.
 \n
 \nJÄTKAKE OMAL VASTUTUSEL!</string>
     <string name="pref_title_custom_deviceicon">Kuva seadmespetsiifilist teavitusikooni</string>
@@ -482,7 +482,7 @@
     <string name="pref_summary_pebble_always_ack_pebblekit">Märgi sõnumid kolmandate osapoolte rakendustele alati koheselt kättesaaduks</string>
     <string name="pref_title_pebble_always_ack_pebblekit">Märgi PebbleKit sõnumid enneaegselt kättesaaduks</string>
     <string name="pref_title_expose_hr">Kolmandate osapoolte juurdepääs reaalajas HR-ile</string>
-    <string name="pref_summary_expose_hr">Võimaldab teistel rakendustel juurdepääsu HR-andmetele reaalajas, kui Gadgetbridge on ühendatud</string>
+    <string name="pref_summary_expose_hr">Võimaldab teistel rakendustel juurdepääsu HR-andmetele reaalajas, kui ReadMe on ühendatud</string>
     <string name="pref_summary_use_custom_font">Lülitage see sisse, kui seadmel on emoji font paigaldatud</string>
     <string name="pref_summary_authkey">Muutke autentimisvõti samasuguseks kõigis oma Androidi seadmetes, millega soovite ühenduse luua. Kõigi seadmete eelmine vaikevõti on 0123456789@ABCDE</string>
     <string name="pref_summary_allow_high_mtu">Suurendab edastuskiirust, kuid mõnes Androidi seadmes see ei pruugi töötada.</string>
@@ -530,14 +530,14 @@
     <string name="pref_summary_relax_firmware_checks">Lõdvenda püsivarale rakendatavaid kontrolle</string>
     <string name="pref_title_sync_caldendar">Sünkrooni kalendrisündmused</string>
     <string name="pref_summary_sync_calendar">Lülitab sisse kalendri märguanded, isegi siis kui seade pole ühenduses</string>
-    <string name="pref_summary_custom_deviceicon">Näita seadmespetsiifilist ikooni teavitustes Gadgetbridge\'i ikooni asemel kui seade on ühendatud</string>
-    <string name="pref_title_weather_summary">Kasutatakse LineageOS-i süsteemi poolt pakutava ilmateate jaoks, teised Androidi versioonid peavad kasutama näiteks rakendust „Breezy Weather“. Lisainfo Gadgetbridge\'i vikis.</string>
-    <string name="fw_upgrade_notice_amazfit_trex">Olete paigaldamas %s püsivara enda Amazfit T-Rex\'ile. 
-\n 
-\nPalun veenduge, et enne paigaldate .fw faili, pärast seda .res faili ja viimasena .gps faili. Teie kell taaskäivitub pärast .fw faili paigaldust. 
-\n 
-\nMärkus: .res ega .gps faili ei pea paigaldama kui tegu on sama failiga, mis eelmisel uuendusel. 
-\n 
+    <string name="pref_summary_custom_deviceicon">Näita seadmespetsiifilist ikooni teavitustes ReadMe\'i ikooni asemel kui seade on ühendatud</string>
+    <string name="pref_title_weather_summary">Kasutatakse LineageOS-i süsteemi poolt pakutava ilmateate jaoks, teised Androidi versioonid peavad kasutama näiteks rakendust „Breezy Weather“. Lisainfo ReadMe\'i vikis.</string>
+    <string name="fw_upgrade_notice_amazfit_trex">Olete paigaldamas %s püsivara enda Amazfit T-Rex\'ile.
+\n
+\nPalun veenduge, et enne paigaldate .fw faili, pärast seda .res faili ja viimasena .gps faili. Teie kell taaskäivitub pärast .fw faili paigaldust.
+\n
+\nMärkus: .res ega .gps faili ei pea paigaldama kui tegu on sama failiga, mis eelmisel uuendusel.
+\n
 \nJÄTKATE OMAL VASTUTUSEL!</string>
     <string name="discovery_yes_pair">Paardu</string>
     <string name="discovery_pair_title">Paarita seadmega %1$s\?</string>
@@ -676,7 +676,7 @@
     <string name="about_contributors">Kaasaaitajad</string>
     <string name="about_core_team_title">Tuumiktiim (järjestatud esimese koodirea kuupäeva järgi)</string>
     <string name="about_description_generic">Tasuta ja pilvevaba asendus teie kantavate nutiseadmete tootjate rakendustele.</string>
-    <string name="about_activity_title_generic">Gadgetbridge\'ist</string>
+    <string name="about_activity_title_generic">ReadMe\'ist</string>
     <string name="about_title">Rakendusest</string>
     <string name="hr_appname_stopwatch">Stopper</string>
     <string name="hr_appname_workout">Trenn</string>
@@ -769,7 +769,7 @@
     <string name="fwinstaller_firmware_not_compatible_to_device">See püsivara ei ole sobilik sellele seadmele</string>
     <string name="you_slept">%1$s - %2$s</string>
     <string name="live_activity_max_heart_rate">Praegune / Maksimaalne südame löögisagedus: %1$d / %2$d</string>
-    <string name="pref_summary_keep_data_on_device">Hoiab aktiivsusandmed seadmes isegi pärast sünkroonimist. Kasulik, kui GB on kasutusel koos teiste sarnaste rakendustega. See aga võib põhjustada olukorra, kus nutikellas tekib andmeruumi puudus ja/või sünkroonimine ei toimi korralikult.</string>
+    <string name="pref_summary_keep_data_on_device">Hoiab aktiivsusandmed seadmes isegi pärast sünkroonimist. Kasulik, kui ReadMe on kasutusel koos teiste sarnaste rakendustega. See aga võib põhjustada olukorra, kus nutikellas tekib andmeruumi puudus ja/või sünkroonimine ei toimi korralikult.</string>
     <string name="pref_summary_dont_ack_transfers">Kui Band\'ile kinnitust ei saada siis aktiivsusandmeid ei kustutata. Kasulik, kui kasutate GBd koos teiste sarnaste rakendustega.</string>
     <string name="steps">Samme</string>
     <string name="caloriesBurnt">Kaloreid</string>
@@ -801,7 +801,7 @@
     <string name="watchface_widget_type_heart_rate">Pulsisagedus</string>
     <string name="button_watchface_preview">Eelvaata kellast</string>
     <string name="pref_dashboard_widget_today_24h_title">24h režiim</string>
-    <string name="pref_dashboard_first_summary">Gadgetbridge\'i käivitumisel kuva seadmete akna asemel juhtpaneel</string>
+    <string name="pref_dashboard_first_summary">ReadMe\'i käivitumisel kuva seadmete akna asemel juhtpaneel</string>
     <string name="pref_dashboard_select_devices_title">Vali seadmed…</string>
     <string name="pref_dashboard_cards_title">Kuva kaartidel vidinad</string>
     <string name="pref_dashboard_devices_to_include">Kaasatavad seadmed</string>
@@ -813,7 +813,7 @@
     <string name="pref_dashboard_widget_today_title">Tegevusgraafik</string>
     <string name="pref_dashboard_all_devices_summary">Ühenda kõigi lisatud seadmete aktiivsuse andmed juhtpaneelil kuvatavaks kogusummaks</string>
     <string name="bottom_nav_dashboard">Juhtpaneel</string>
-    <string name="first_start_overview_desc">Gadgetbridge omab kaks peamist vaadet, millel mõlemal on oma eesmärk.</string>
+    <string name="first_start_overview_desc">ReadMe omab kaks peamist vaadet, millel mõlemal on oma eesmärk.</string>
     <string name="pref_dashboard_widgets_order_summary">Vali, millised vidinad lubatakse ja millises järjekorras neid juhtpaneelil kuvatakse</string>
     <string name="pref_dashboard_widget_goals_chart_title">Eesmärkide tabel</string>
     <string name="pref_dashboard_select_devices_summary">Ühenda valitud seadmete aktiivsuse andmed juhtpaneelil kuvatavaks kogusummaks</string>
@@ -832,9 +832,9 @@
     <string name="first_start_overview_title">Ülevaade</string>
     <string name="first_start_welcome_title">Tere tulemast</string>
     <string name="pref_dashboard_widget_today_yesterday_data_title">Eilsed andmed</string>
-    <string name="title_activity_controlcenter_main_nightly">Gadgetbridge Nightly</string>
-    <string name="application_name_main_nightly">Gadgetbridge (igaöine testversioon)</string>
-    <string name="about_activity_title_main_nightly">Gadgetbridge Nightly teave</string>
+    <string name="title_activity_controlcenter_main_nightly">ReadMe Nightly</string>
+    <string name="application_name_main_nightly">ReadMe (igaöine testversioon)</string>
+    <string name="about_activity_title_main_nightly">ReadMe Nightly teave</string>
     <string name="pref_dashboard_widget_today_yesterday_data_summary">Kuva eilsed andmed praeguse kellaaja ja kesköö vahelisel ajal</string>
     <string name="pref_dashboard_widget_today_time_indicator_summary">Kuva praegusel kellaajal indikaator, et eilse ja tänase andmed visuaalselt eraldada</string>
     <string name="pref_dashboard_widget_today_time_indicator_title">Praeguse aja indikaator</string>
@@ -891,12 +891,12 @@
     <string name="fw_upgrade_notice_amazfitbip3">Oled paigaldamas %s püsivara oma Amazfit Bip 3 kellale.\n\nPaigalda .fw fail ja pärast seda .res fail. Pärast .fw faili paigaldamist kell taaskäivitub.\n\nMärkus: .res faili ei pea paigaldama, kui tegu on juba paigaldatud versiooniga.\n\nJÄTKA OMAL VASTUTUSEL!</string>
     <string name="fw_upgrade_notice_amazfitbip3pro">Oled paigaldamas %s püsivara oma Amazfit Bip 3 PRO kellale.\n\nPaigalda .fw fail ja pärast seda .res fail. Pärast .fw faili paigaldamist kell taaskäivitub.\n\nMärkus: .res faili ei pea paigaldama, kui tegu on juba paigaldatud versiooniga..\n\nJÄTKA OMAL VASTUTUSEL!</string>
     <string name="pref_summary_notification_wake_on_open">Ärata ja ava Android-seade, kui nutiseade saadab tagasi vastuse OPEN. Peab olema usaldusväärses olekus.</string>
-    <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="huawei_trusleep_warning">Hoiatus: TruSleep™ pole täielikult implementeeritud. Mõne seadme puhul saad ta sisse lülitada ja siis kuvatakse Gadgetbridge\'is kogu uni kerge unena!</string>
-    <string name="pref_theme_dynamic_colors_not_available_warning">Dünaamilised värvid pole sinu seadmes saadaval, seda funktsiooni toetab ainult Android 12+. Gadgetbridge kasutab Material 3 vaikevärve.</string>
-    <string name="share_log_warning">Pea meeles, et Gadgetbridge logib failid, mis võivad sisaldada palju isiklikku teavet, sealhulgas terviseandmeid, kordumatuid identifikaatoreid (nt seadme MAC-aadress), muusikaeelistusi jne. Kaalu faili muutmist ja selle teabe eemaldamist enne faili saatmist avalikule probleemiaruandele.</string>
-    <string name="pref_show_changelog_summary">Kuva pärast uuendamist Gadgetbridge\'i muudatuste logi alates viimasest versioonist</string>
-    <string name="first_start_permissions_desc">Gadgetbridge vajab kõigi oma funktsioonide täitmiseks palju õigusi. Vaata allolevad load ja nende eesmärgid üle.</string>
+    <string name="notification_gps_title">ReadMe GPS</string>
+    <string name="huawei_trusleep_warning">Hoiatus: TruSleep™ pole täielikult implementeeritud. Mõne seadme puhul saad ta sisse lülitada ja siis kuvatakse ReadMe\'is kogu uni kerge unena!</string>
+    <string name="pref_theme_dynamic_colors_not_available_warning">Dünaamilised värvid pole sinu seadmes saadaval, seda funktsiooni toetab ainult Android 12+. ReadMe kasutab Material 3 vaikevärve.</string>
+    <string name="share_log_warning">Pea meeles, et ReadMe logib failid, mis võivad sisaldada palju isiklikku teavet, sealhulgas terviseandmeid, kordumatuid identifikaatoreid (nt seadme MAC-aadress), muusikaeelistusi jne. Kaalu faili muutmist ja selle teabe eemaldamist enne faili saatmist avalikule probleemiaruandele.</string>
+    <string name="pref_show_changelog_summary">Kuva pärast uuendamist ReadMe\'i muudatuste logi alates viimasest versioonist</string>
+    <string name="first_start_permissions_desc">ReadMe vajab kõigi oma funktsioonide täitmiseks palju õigusi. Vaata allolevad load ja nende eesmärgid üle.</string>
     <string name="permission_contacts_summary">Kontaktide saatmine nutiseadmetele</string>
     <string name="first_start_open_source_text">Gadgetbridge on avatud lähtekoodiga rakendus. Selle on välja töötanud kogukond, kogukonna jaoks.\n\nKõik on oodatud koodi, dokumentatsiooni, testimise ja annetuste kaudu panustama.\n\nGadgetbridge ei sisalda reklaame ega jälgimist. See hoiab su andmed sinu Android-seadmes kohapeal, seega on see 100% privaatsussõbralik.\n\nLisateabe, dokumentatsiooni ja meie suhtluskanalite linkide saamiseks külasta meie veebilehte.</string>
     <string name="permission_background_location_summary">Bluetooth seadmete otsimine taustal ja asukoha saatmine määratud nutiseadmetele</string>
@@ -905,9 +905,9 @@
     <string name="permission_answer_phone_calls_summary">Telefonikõnedele vastamine nutiseadmetes</string>
     <string name="permission_receive_sms_summary">SMS sõnumite suunamine nutiseadmetele</string>
     <string name="permission_notifications_summary">Märguannete edastamine ühendatud nutiseadmetele</string>
-    <string name="pref_force_connection_type_description">Võimalik, et saad oma seadme Gadgetbridge\'iga tööle panna sundides kasutama õiget ühenduse tüüpi</string>
-    <string name="prompt_restart_gadgetbridge">Jõustamiseks taaskäivita GB.</string>
-    <string name="pref_theme_dynamic_colors_explanation">Märkus: Dünaamiliste värvide jaoks pead Androidi stiili seadetes lubama taustapildi värvid või värvipaleti. Kui seda ei tehta, kasutab Gadgetbridge Material 3 vaikevärve.</string>
+    <string name="pref_force_connection_type_description">Võimalik, et saad oma seadme ReadMe\'iga tööle panna sundides kasutama õiget ühenduse tüüpi</string>
+    <string name="prompt_restart_gadgetbridge">Jõustamiseks taaskäivita ReadMe.</string>
+    <string name="pref_theme_dynamic_colors_explanation">Märkus: Dünaamiliste värvide jaoks pead Androidi stiili seadetes lubama taustapildi värvid või värvipaleti. Kui seda ei tehta, kasutab ReadMe Material 3 vaikevärve.</string>
     <string name="permission_process_outgoing_calls_summary">Väljamineva kõne numbri lugemine selle kuvamiseks nutiseadmes</string>
     <string name="permission_read_call_log_summary">Kõnelogi suunamine nutiseadmetele</string>
     <string name="permission_send_sms_summary">SMS-ide (eelsalvestatud vastus) saatmine nutiseadmetest</string>
@@ -956,8 +956,8 @@
     <string name="prefs_heartrate_alert_low_threshold">Madala pulsi hoiatuslävi</string>
     <string name="getting_heart_rate">Mõõtmine</string>
     <string name="heart_rate_result">Mõõtmistulemused</string>
-    <string name="application_name_banglejs_main">Bangle.js Gadgetbridge</string>
-    <string name="title_activity_controlcenter_banglejs_main">Bangle.js Gadgetbridge</string>
+    <string name="application_name_banglejs_main">Bangle.js ReadMe</string>
+    <string name="title_activity_controlcenter_banglejs_main">Bangle.js ReadMe</string>
     <string name="audio_recordings">Helisalvestised</string>
     <string name="minutes_6">6 minutit</string>
     <string name="minutes_7">7 minutit</string>
@@ -1014,12 +1014,12 @@
         <item quantity="one">%d päev</item>
         <item quantity="other">%d päeva</item>
     </plurals>
-    <string name="about_activity_title_banglejs_main">Rakenduse teave: Bangle.js Gadgetbridge</string>
-    <string name="gadgetbridge_running_banglejs_main">Bangle.js Gadgetbridge on töös</string>
-    <string name="application_name_banglejs_nightly">Bangle.js Gadgetbridge (igaöine testversioon)</string>
-    <string name="title_activity_controlcenter_banglejs_nightly">Bangle.js Gadgetbridge (igaöine testversioon)</string>
-    <string name="about_activity_title_banglejs_nightly">Rakenduse teave: Bangle.js Gadgetbridge (igaöine testversioon)</string>
-    <string name="gadgetbridge_running_banglejs_nightly">Bangle.js Gadgetbridge (igaöine testversioon) on töös</string>
+    <string name="about_activity_title_banglejs_main">Rakenduse teave: Bangle.js ReadMe</string>
+    <string name="gadgetbridge_running_banglejs_main">Bangle.js ReadMe on töös</string>
+    <string name="application_name_banglejs_nightly">Bangle.js ReadMe (igaöine testversioon)</string>
+    <string name="title_activity_controlcenter_banglejs_nightly">Bangle.js ReadMe (igaöine testversioon)</string>
+    <string name="about_activity_title_banglejs_nightly">Rakenduse teave: Bangle.js ReadMe (igaöine testversioon)</string>
+    <string name="gadgetbridge_running_banglejs_nightly">Bangle.js ReadMe (igaöine testversioon) on töös</string>
     <string name="fw_upgrade_notice_amazfit_band7">Oled paigaldamas %s püsivara oma Amazfit Band 7-le.\n\nPärast .zip faili paigaldamist kell taaskäivitub.\n\nJÄTKA OMAL VASTUTUSEL!</string>
     <string name="fw_upgrade_notice_amazfit_cheetah_pro">Oled paigaldamas %s püsivara oma Amazfit Cheetah Pro-le.\n\nPärast .zip faili paigaldamist kell taaskäivitub.\n\nJÄTKA OMAL VASTUTUSEL!</string>
     <string name="fw_upgrade_notice_zepp_os">Oled paigaldamas %1$s püsivara oma %2$s seadmele.\n\nPärast .zip faili paigaldamist kell taaskäivitub.\n\nJÄTKA OMAL VASTUTUSEL!</string>

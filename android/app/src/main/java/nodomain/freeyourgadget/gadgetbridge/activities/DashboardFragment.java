@@ -162,7 +162,7 @@ public class DashboardFragment extends Fragment implements MenuProvider {
         screenTimeValue = dashboardView.findViewById(R.id.screen_time_value);
         screenTimeDetail = dashboardView.findViewById(R.id.screen_time_detail);
         screenTimePermission = dashboardView.findViewById(R.id.screen_time_permission);
-        screenTimePermission.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
+        screenTimePermission.setOnClickListener(v -> ScreenTimeSummary.openUsageAccessSettings(requireContext()));
         gridLayout = dashboardView.findViewById(R.id.dashboard_gridlayout);
 
         calendarLauncher = registerForActivityResult(

@@ -16,7 +16,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.activities.welcome;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -32,8 +31,6 @@ import org.slf4j.LoggerFactory;
 
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.R;
-import nodomain.freeyourgadget.gadgetbridge.activities.DataManagementActivity;
-import nodomain.freeyourgadget.gadgetbridge.activities.discovery.DiscoveryActivityV2;
 import nodomain.freeyourgadget.gadgetbridge.util.Prefs;
 
 public class WelcomeFragmentGetStarted extends Fragment {
@@ -45,10 +42,8 @@ public class WelcomeFragmentGetStarted extends Fragment {
         super.onCreateView(inflater, container, savedInstanceState);
         View view = inflater.inflate(R.layout.fragment_welcome_get_started, container, false);
 
-        Button firstDevice = view.findViewById(R.id.welcome_button_add_device);
-        firstDevice.setOnClickListener(firstDeviceButton -> startActivity(new Intent(requireActivity(), DiscoveryActivityV2.class)));
-        Button restore = view.findViewById(R.id.welcome_button_restore);
-        restore.setOnClickListener(restoreButton -> startActivity(new Intent(requireActivity(), DataManagementActivity.class)));
+        view.findViewById(R.id.welcome_button_add_device).setVisibility(View.GONE);
+        view.findViewById(R.id.welcome_button_restore).setVisibility(View.GONE);
         Button toApp = view.findViewById(R.id.welcome_button_to_app);
         toApp.setOnClickListener(toAppButton -> {
             Prefs prefs = GBApplication.getPrefs();

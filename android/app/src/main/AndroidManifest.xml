@@ -1255,6 +1255,16 @@
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
 
+        <!-- Read labels only for apps that users can launch; no broad package inventory access. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+
         <!--
              This is required such that the app can query and resolve packages that have written
              Health Connect data, and obtain their friendly App Name and Icon to show for data

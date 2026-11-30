@@ -1,6 +1,13 @@
 # Project status
 
-Updated: 2026-11-22
+Updated: 2026-12-01
+
+## 2026-12-01 · v1.0.5 Android 15 permissions and in-place upgrade
+
+- The inherited all-purpose permission checklist is replaced by three ReadMe-specific optional controls: local screen-time access, sync notifications, and battery-optimization exemption. Health Connect categories remain independently user-approved in Health Connect. Phone, SMS, contacts, call logs, calendar, location, Bluetooth, overlay, Do Not Disturb, notification-listener, and all-package visibility are not requested because this build exposes no matching product feature.
+- Usage-access setup now opens ReadMe's package-specific system page when Android supports it and falls back safely on OEM variants. Screen-time labels are resolved from narrowly declared launcher visibility instead of `QUERY_ALL_PACKAGES`; package IDs remain only as the last fallback.
+- The welcome flow, permission cards, and all translated user-visible product references now say ReadMe. The upstream Gadgetbridge name remains only where required to identify open-source origins, links, licenses, or internal compatibility identifiers.
+- Public version `1.0.5 (6)` keeps application ID `io.github.readmehealthmcp.app` and the v1.0.4 public signing certificate. On a clean Android 15/API 35 emulator, v1.0.4 upgraded in place: `firstInstallTime`, the notification grant, and the Chinese app locale were preserved. Each of the three permission actions opened the expected ReadMe-specific system prompt/page. Release lint, the targeted screen-time regression test, and debug/release assembly pass. Exact OPPO K11 firmware behavior still requires confirmation on that OEM device.
 
 ## 2026-11-22 · v1.0.4 sync guidance and Hermes setup
 

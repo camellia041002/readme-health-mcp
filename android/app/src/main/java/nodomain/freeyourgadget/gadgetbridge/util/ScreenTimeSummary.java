@@ -7,10 +7,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
 import android.os.Process;
+import android.provider.Settings;
 
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -29,6 +33,21 @@ public final class ScreenTimeSummary {
                 AppOpsManager.OPSTR_GET_USAGE_STATS,
                 Process.myUid(),
                 context.getPackageName()) == AppOpsManager.MODE_ALLOWED;
+    }
+
+    /** Opens this app's usage-access detail page where supported, with an OEM-safe fallback. */
+    public static void openUsageAccessSettings(Context context) {
+        final Intent detail = new Intent(
+                Settings.ACTION_USAGE_ACCESS_SETTINGS,
+                Uri.parse("package:" + context.getPackageName()));
+        detail.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            context.startActivity(detail);
+        } catch (RuntimeException ignored) {
+            final Intent fallback = new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+            fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(fallback);
+        }
     }
 
     public static Result today(Context context) {
@@ -72,20 +91,21 @@ public final class ScreenTimeSummary {
         final List<AppUsage> apps = new ArrayList<>();
         final String ownPackage = context.getPackageName();
         final String homePackage = defaultHomePackage(context);
+        final Map<String, String> visibleLabels = visibleApplicationLabels(context.getPackageManager());
         for (Map.Entry<String, Long> duration : durations.entrySet()) {
             if (duration.getKey().equals(ownPackage) || duration.getKey().equals(homePackage)) continue;
             final long value = duration.getValue();
             // Sub-minute entries round to "0 minutes" and add noise instead of insight.
             if (value < 60_000L) continue;
             total += value;
-            apps.add(new AppUsage(duration.getKey(), applicationLabel(context, duration.getKey()), value));
+            apps.add(new AppUsage(duration.getKey(), applicationLabel(context, duration.getKey(), visibleLabels), value));
             if (value > top) {
                 top = value;
                 topPackage = duration.getKey();
             }
         }
         apps.sort(Comparator.comparingLong(AppUsage::millis).reversed());
-        return new Result(total, applicationLabel(context, topPackage), top, List.copyOf(apps));
+        return new Result(total, applicationLabel(context, topPackage, visibleLabels), top, List.copyOf(apps));
     }
 
     private static String defaultHomePackage(Context context) {
@@ -94,14 +114,51 @@ public final class ScreenTimeSummary {
         return resolved == null || resolved.activityInfo == null ? "" : resolved.activityInfo.packageName;
     }
 
-    private static String applicationLabel(Context context, String packageName) {
+    private static String applicationLabel(Context context, String packageName,
+                                           Map<String, String> visibleLabels) {
         if (packageName.isEmpty()) return "";
+        final String visibleLabel = visibleLabels.get(packageName);
+        if (visibleLabel != null && !visibleLabel.isBlank()) return visibleLabel;
         try {
             final PackageManager packageManager = context.getPackageManager();
             final ApplicationInfo info = packageManager.getApplicationInfo(packageName, 0);
             return packageManager.getApplicationLabel(info).toString();
         } catch (PackageManager.NameNotFoundException ignored) {
             return packageName;
+        }
+    }
+
+    static Map<String, String> visibleApplicationLabels(PackageManager packageManager) {
+        final Map<String, String> labels = new LinkedHashMap<>();
+        collectVisibleLabels(packageManager,
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), labels);
+        collectVisibleLabels(packageManager,
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), labels);
+        return labels;
+    }
+
+    private static void collectVisibleLabels(PackageManager packageManager, Intent intent,
+                                             Map<String, String> labels) {
+        collectVisibleLabels(packageManager, packageManager.queryIntentActivities(
+                intent, PackageManager.MATCH_DEFAULT_ONLY), labels);
+    }
+
+    static Map<String, String> visibleApplicationLabels(PackageManager packageManager,
+                                                        List<ResolveInfo> resolvedApps) {
+        final Map<String, String> labels = new LinkedHashMap<>();
+        collectVisibleLabels(packageManager, resolvedApps, labels);
+        return labels;
+    }
+
+    private static void collectVisibleLabels(PackageManager packageManager,
+                                             List<ResolveInfo> resolvedApps,
+                                             Map<String, String> labels) {
+        for (ResolveInfo resolved : resolvedApps) {
+            if (resolved.activityInfo == null || resolved.activityInfo.packageName == null) continue;
+            final CharSequence label = resolved.loadLabel(packageManager);
+            if (label != null && !label.toString().isBlank()) {
+                labels.putIfAbsent(resolved.activityInfo.packageName, label.toString());
+            }
         }
     }
 }

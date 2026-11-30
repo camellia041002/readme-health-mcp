@@ -125,8 +125,8 @@
     <string name="seconds_30">30 सेकंड</string>
     <string name="pref_summary_low_latency_fw_update">यह उन युक्तियों पर कारगर हो सकता है, जहां फर्मवेयर फ्लैशिंग विफल हो जाती है।</string>
     <string name="pref_title_low_latency_fw_update">फर्मवेयर फ्लैशिंग के लिए कम-विलंबता मोड का उपयोग करें</string>
-    <string name="pref_summary_keep_data_on_device">सिंक्रनाइज़ेशन के बाद भी Mi बैंड पर गतिविधि डेटा रखेंगे। उपयोगी अगर GB अन्य एप्लिकेशन के साथ प्रयोग किया जाए।</string>
-    <string name="pref_summary_dont_ack_transfers">यदि बैंड पर सुनिश्चित न हो, तो गतिविधि डेटा साफ़ नहीं किया जाता है। उपयोगी अगर GB अन्य एप्लिकेशन के साथ प्रयोग किया जाए।</string>
+    <string name="pref_summary_keep_data_on_device">सिंक्रनाइज़ेशन के बाद भी Mi बैंड पर गतिविधि डेटा रखेंगे। उपयोगी अगर ReadMe अन्य एप्लिकेशन के साथ प्रयोग किया जाए।</string>
+    <string name="pref_summary_dont_ack_transfers">यदि बैंड पर सुनिश्चित न हो, तो गतिविधि डेटा साफ़ नहीं किया जाता है। उपयोगी अगर ReadMe अन्य एप्लिकेशन के साथ प्रयोग किया जाए।</string>
     <string name="pref_title_dont_ack_transfer">गतिविधि डेटा स्थानांतरण सुनिश्चित न करें</string>
     <string name="average">औसत: %1$s</string>
     <string name="overstep">अधिक कदम: %1$s</string>

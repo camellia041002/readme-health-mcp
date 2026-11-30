@@ -1,8 +1,6 @@
 package nodomain.freeyourgadget.gadgetbridge.activities;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,7 +31,7 @@ public class ScreenTimeFragment extends Fragment {
         appList = view.findViewById(R.id.screen_time_app_list);
         total = view.findViewById(R.id.screen_time_detail_total);
         permission = view.findViewById(R.id.screen_time_permission_action);
-        permission.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
+        permission.setOnClickListener(v -> ScreenTimeSummary.openUsageAccessSettings(requireContext()));
     }
 
     @Override public void onResume() {

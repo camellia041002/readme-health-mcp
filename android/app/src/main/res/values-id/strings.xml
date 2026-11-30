@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="application_name_generic">Gadgetbridge</string>
-    <string name="title_activity_controlcenter_generic">Gadgetbridge</string>
+    <string name="application_name_generic">ReadMe</string>
+    <string name="title_activity_controlcenter_generic">ReadMe</string>
     <string name="action_settings">Pengaturan</string>
     <string name="action_quit">Keluar</string>
     <string name="action_donate">Donasi</string>
@@ -32,7 +32,7 @@
     <string name="appmanager_installed_watchapps">Aplikasi terpasang</string>
     <string name="appmanager_cached_watchapps_watchfaces">Aplikasi dalam cache</string>
     <string name="title_activity_appmanager">Pengelola Aplikasi</string>
-    <string name="debugactivity_really_factoryreset">Mengembalikan ke pengaturan pabrik akan mengkapus semua data dari perangkat yang terhubung (jika mendukung). Perangkat Xiaomi/Huami juga mengubah alamat MAC Bluetooth, agar muncul sebagai perangkat baru di Gadgetbridge.</string>
+    <string name="debugactivity_really_factoryreset">Mengembalikan ke pengaturan pabrik akan mengkapus semua data dari perangkat yang terhubung (jika mendukung). Perangkat Xiaomi/Huami juga mengubah alamat MAC Bluetooth, agar muncul sebagai perangkat baru di ReadMe.</string>
     <string name="action_debug">Debug</string>
     <string name="sonyswr12_settings_title">Pengaturan Sony SWR12</string>
     <string name="sonyswr12_settings_alarm_interval">Interval alarm pintar dalam beberapa menit</string>
@@ -168,9 +168,9 @@
     <string name="hr_widget_weather">Cuaca</string>
     <string name="hr_widget_battery">Baterai</string>
     <string name="hr_widget_calories">Kalori</string>
-    <string name="gpx_receiver_activity_title">Penerima GPX Gadgetbridge</string>
+    <string name="gpx_receiver_activity_title">Penerima GPX ReadMe</string>
     <string name="require_location_provider">Lokasi harus diaktifkan</string>
-    <string name="about_activity_title_generic">Tentang Gadgetbridge</string>
+    <string name="about_activity_title_generic">Tentang ReadMe</string>
     <string name="about_version">Versi %s</string>
     <string name="about_title">Tentang</string>
     <string name="about_links">Tautan</string>
@@ -242,7 +242,7 @@
     <string name="uncheck_all_applications">Hapus centang semua aplikasi</string>
     <string name="pref_default">Bawaan</string>
     <string name="pref_title_notifications_call">Panggilan Telepon</string>
-    <string name="pref_title_general_autoconnectonbluetooth">Sambungkan ke perangkat Gadgetbridge saat Bluetooth diaktifkan</string>
+    <string name="pref_title_general_autoconnectonbluetooth">Sambungkan ke perangkat ReadMe saat Bluetooth diaktifkan</string>
     <string name="pref_title_general_autostartonboot">Mulai otomatis</string>
     <string name="pref_title_audio_player">Audioplayer Pilihan</string>
     <string name="pref_title_notifications_repetitions">Repetisi</string>
@@ -438,10 +438,10 @@
     <string name="sony_equalizer_preset_speech">Bicara</string>
     <string name="watchface_setting_power_saving_hands">Nonaktifkan pergerakan tangan saat lepas dari pergelangan</string>
     <string name="prefs_ambient_volume">Volume sekitar</string>
-    <string name="fw_upgrade_notice_miband7">Anda akan memasang perangkat tegar %s pada Xiaomi Smart Band 7 Anda. 
-\n 
-\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip. 
-\n 
+    <string name="fw_upgrade_notice_miband7">Anda akan memasang perangkat tegar %s pada Xiaomi Smart Band 7 Anda.
+\n
+\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="open_fw_installer_pick_file">Pilih berkas</string>
     <string name="open_fw_installer_getting_files_text">Karena kami tidak mungkin mendistribusikan berkas perangkat tegar, Anda harus mendapatkan berkasnya sendiri. Ini berarti Anda harus mencari untuk berkas dalam berkas APK, secara daring, dalam forum, di Amazfitwatchfaces (untuk perangkat Miband/Amazfit) dan lain-lain.</string>
@@ -576,8 +576,8 @@
     <string name="fossil_hr_commute_processing">Mengolah permintaan…</string>
     <string name="pref_summary_developer_settings">Pengaturan dan kemampuan digunakan oleh pengembang</string>
     <string name="pref_title_banglejs_webview_url">URL pemuat aplikasi</string>
-    <string name="about_description_banglejs_main">Aplikasi pendamping Android untuk Bangle.js dibuat di atas proyek Gadgetbridge, dengan tambahan akses internet. 
-\n 
+    <string name="about_description_banglejs_main">Aplikasi pendamping Android untuk Bangle.js dibuat di atas proyek Gadgetbridge, dengan tambahan akses internet.
+\n
 \nKarena kebijakan Google Play Store, kami tidak diperbolehkan untuk menambahkan tautan donasi dalam aplikasi sendiri, tetapi jika Anda suka aplikasi ini pertimbangkan untuk berdonasi melalui laman beranda Gadgetbridge di bawah.</string>
     <string name="pref_summary_sunrise_sunset">Kirim waktu matahari terbit dan matahari terbenam berdasarkan lokasi ke linimasa Pebble</string>
     <string name="pref_title_sync_caldendar">Sinkron acara kalender</string>
@@ -625,7 +625,7 @@
     <string name="pref_header_sound_vibration">Suara &amp; Getaran</string>
     <string name="pref_header_offline_voice">Suara Luring</string>
     <string name="pref_title_banglejs_text_bitmap">Teks sebagai Bitmap</string>
-    <string name="pref_summary_banglejs_text_bitmap">Jika sebuah kata tidak dapat ditampilkan dengan fon jam tangan, tampilkan sebagai bitmap dalam Gadgetbridge dan tampilkan bitmap pada jam tangan</string>
+    <string name="pref_summary_banglejs_text_bitmap">Jika sebuah kata tidak dapat ditampilkan dengan fon jam tangan, tampilkan sebagai bitmap dalam ReadMe dan tampilkan bitmap pada jam tangan</string>
     <string name="pref_rtl_max_line_length">Panjang Baris Kanan ke Kiri Maks</string>
     <string name="pref_title_screen_on_on_notifications">Layar Nyala pada Notifikasi</string>
     <string name="pref_summary_screen_on_on_notifications">Nyalakan layar gelang ketika sebuah notifikasi datang</string>
@@ -742,7 +742,7 @@
     <string name="pref_header_location">Lokasi</string>
     <string name="pref_title_pebble_forcele">Selalu gunakan BLE</string>
     <string name="pref_summary_location_keep_uptodate">Coba dapatkan lokasi saat ini saat berjalan, gunakan lokasi yang disimpan sebagai cadangan</string>
-    <string name="pref_summary_pebble_enable_applogs">Akan membuat catatan dari aplikasi jam tangan untuk dicatat oleh Gadgetbridge (membutuhkan koneksi ulang)</string>
+    <string name="pref_summary_pebble_enable_applogs">Akan membuat catatan dari aplikasi jam tangan untuk dicatat oleh ReadMe (membutuhkan koneksi ulang)</string>
     <string name="pref_title_pebble_gatt_clientonly">Hanya klien GATT</string>
     <string name="pref_title_screentime">Layar pada durasi</string>
     <string name="preferences_hplus_settings">Pengaturan HPlus/Makibes</string>
@@ -751,9 +751,9 @@
     <string name="zetime_heart_rate_alarm_enable">Aktifkan alarm detak jantung</string>
     <string name="pref_title_auto_export_location">Ekspor lokasi</string>
     <string name="not_connected">Tidak terhubung</string>
-    <string name="firmware_install_warning">ANDA MENCOBA UNTUK MEMASANG SEBUAH FIRMWARE, LANJUTKAN DENGAN RISIKO ANDA SENDIRI. 
-\n 
-\n 
+    <string name="firmware_install_warning">ANDA MENCOBA UNTUK MEMASANG SEBUAH FIRMWARE, LANJUTKAN DENGAN RISIKO ANDA SENDIRI.
+\n
+\n
 \n Firmware ini untuk Revisi Perangkat Keras: %s</string>
     <string name="appversion_by_creator">%1$s oleh %2$s</string>
     <string name="pref_header_vibration_count">Jumlah getaran</string>
@@ -827,8 +827,8 @@
     <string name="pref_media_rewind">Lewati sebelumnya</string>
     <string name="watchface_dialog_widget_timeout_hide_text">Sembunyikan teks saat waktu habis</string>
     <string name="watchface_dialog_widget_timeout_show_circle">Tampilkan lingkaran saat waktu habis</string>
-    <string name="fossil_hr_button_config_info">Beberapa tombol tidak dapat diatur karena kemampuan mereka dikode secara keras dalam perangkat tegar. 
-\n 
+    <string name="fossil_hr_button_config_info">Beberapa tombol tidak dapat diatur karena kemampuan mereka dikode secara keras dalam perangkat tegar.
+\n
 \nPeringatan: menekan lama pada tombol atas ketika sebuah wajah jam dari aplikasi Fossil resmi terpasang akan juga mengubah antara menampilkan/menyembunyikan widget.</string>
     <string name="activity_DB_test_export_button">Jalankan Ekspor Otomatis Sekarang</string>
     <string name="pebble_pairing_hint">Sebuah dialog penyandingan akan muncul di perangkat Android Anda. Jika tidak, lihat dalam laci notifikasi dan terima permintaan penyandingan. Juga terima di Pebble Anda setelah itu.</string>
@@ -848,15 +848,15 @@
     <string name="nothing_prefs_inear_title">Deteksi dalam telinga</string>
     <string name="sony_speak_to_chat_focus_on_voice">Fokus pada Suara</string>
     <string name="about_description_generic">Pengganti untuk aplikasi gawai Android sumber tertutup dari vendor yang bebas dan tanpa awan.</string>
-    <string name="gadgetbridge_running_generic">Gadgetbridge berjalan</string>
-    <string name="application_name_banglejs_main">Bangle.js Gadgetbridge</string>
-    <string name="about_activity_title_banglejs_main">Tentang Bangle.js Gadgetbridge</string>
+    <string name="gadgetbridge_running_generic">ReadMe berjalan</string>
+    <string name="application_name_banglejs_main">Bangle.js ReadMe</string>
+    <string name="about_activity_title_banglejs_main">Tentang Bangle.js ReadMe</string>
     <string name="gadgetbridge_running_banglejs_main">Bangle.js berjalan</string>
-    <string name="title_activity_controlcenter_main_nightly">Gadgetbridge Nightly</string>
-    <string name="gadgetbridge_running_main_nightly">Nightly GB sedang berjalan</string>
-    <string name="application_name_main_nopebble">Gadgetbridge (Nightly, Tanpa penyedia Pebble)</string>
-    <string name="about_activity_title_main_nopebble">Tentang Gadgetbridge Nightly Tanpa Pebble</string>
-    <string name="gadgetbridge_running_main_nopebble">Nightly GB TanpaPebble berjalan</string>
+    <string name="title_activity_controlcenter_main_nightly">ReadMe Nightly</string>
+    <string name="gadgetbridge_running_main_nightly">Nightly ReadMe sedang berjalan</string>
+    <string name="application_name_main_nopebble">ReadMe (Nightly, Tanpa penyedia Pebble)</string>
+    <string name="about_activity_title_main_nopebble">Tentang ReadMe Nightly Tanpa Pebble</string>
+    <string name="gadgetbridge_running_main_nopebble">Nightly ReadMe TanpaPebble berjalan</string>
     <string name="pref_summary_minimize_priority_off">Ikon dalam bilah status dan notifikasi di layar kunci ditampilkan</string>
     <string name="pref_title_notification_use_as_allow">Perbolehkan notifikasi dari aplikasi yang dipilih</string>
     <string name="pref_blacklist_calendars">Daftar Hitam Kalender</string>
@@ -912,9 +912,9 @@
     <string name="sony_equalizer_preset_relaxed">Santai</string>
     <string name="sony_speak_to_chat_timeout">Waktu habis</string>
     <string name="pref_device_action_broadcast">Kirim Siaran</string>
-    <string name="steps_streaks_total_steps">Jumlah 
+    <string name="steps_streaks_total_steps">Jumlah
 \nlangkah</string>
-    <string name="steps_streaks_streak_days">Hari 
+    <string name="steps_streaks_streak_days">Hari
 \nBeruntun</string>
     <string name="prefs_button_variable_actions">Pengaturan tekanan tombol rinci</string>
     <string name="pref_summary_notifications_pebblemsg">Dukungan untuk aplikasi yang mengirimkan notifikasi ke Pebble melalui PebbleKit.</string>
@@ -1024,14 +1024,14 @@
     <string name="mi2_prefs_button_press_broadcast_summary">Pesan siaran dikirim dengan peristiwa. Parameter \'button_id\' ditambahkan secara otomatis untuk setiap pesan.</string>
     <string name="device_not_connected">Tidak terhubung.</string>
     <string name="pref_title_notification_filter">Jangan Ganggu</string>
-    <string name="fw_upgrade_notice_amazfit_gtr3">Anda akan memasang perangkat tegar %s pada Amazfit GTR 3 Anda. 
-\n 
-\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip. 
-\n 
+    <string name="fw_upgrade_notice_amazfit_gtr3">Anda akan memasang perangkat tegar %s pada Amazfit GTR 3 Anda.
+\n
+\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="pref_title_notification_use_as_deny">Mengabaikan notifikasi dari aplikasi yang dipilih</string>
-    <string name="pref_title_weather_summary">Digunakan untuk penyedia cuaca LineageOS, versi Android lain harus menggunakan aplikasi seperti \"Weather notification\". Temukan lebih banyak informasi di wiki Gadgetbridge.</string>
-    <string name="miband_firmware_suggest_whitelist">Jika Anda masih ingin melanjutkan dan hal-hal masih bekerja dengan benar setelah itu, mohon beri tahu pengembang Gadgetbridge untuk mendaftar versi perangkat tegar %s ke daftar putih.</string>
+    <string name="pref_title_weather_summary">Digunakan untuk penyedia cuaca LineageOS, versi Android lain harus menggunakan aplikasi seperti \"Weather notification\". Temukan lebih banyak informasi di wiki ReadMe.</string>
+    <string name="miband_firmware_suggest_whitelist">Jika Anda masih ingin melanjutkan dan hal-hal masih bekerja dengan benar setelah itu, mohon beri tahu pengembang ReadMe untuk mendaftar versi perangkat tegar %s ke daftar putih.</string>
     <string name="open_fw_installer_info_text">Pemasang Firmware/Muka Jam/Aplikasi/Berkas memungkinkan Anda untuk mengunggah/memasang berkas yang didukung (perangkat tegar, muka jam, GPS, sumber daya, fon...) ke perangkat. Lihat beberapa informasi lebih lanjut di wiki: https://codeberg.org/Freeyourgadget/Gadgetbridge/wiki/Firmware-Update</string>
     <string name="seconds_5">5 detil</string>
     <string name="seconds_10">10 detik</string>
@@ -1063,17 +1063,17 @@
     <string name="open_fw_installer_getting_files_title">Mendapatkan berkas perangkat tegar/aplikasi</string>
     <string name="pref_header_system">Sistem</string>
     <string name="pref_header_connection">Koneksi</string>
-    <string name="fw_upgrade_notice_amazfit_gts3">Anda akan memasang perangkat tegar %s pada Amazfit GTS 3 Anda. 
-\n 
-\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip. 
-\n 
+    <string name="fw_upgrade_notice_amazfit_gts3">Anda akan memasang perangkat tegar %s pada Amazfit GTS 3 Anda.
+\n
+\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
-    <string name="fw_upgrade_notice_amazfitx">Anda akan memasang perangkat tegar %s pada Amazfit X Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_amazfitx">Anda akan memasang perangkat tegar %s pada Amazfit X Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="pref_header_display">Tampilan</string>
     <string name="pref_header_health">Kesehatan</string>
@@ -1101,7 +1101,7 @@
     <string name="prefs_heartrate_alert_low_threshold">Ambang rendah peringatan detak jantung</string>
     <string name="dbaccess_error_executing">Kesalahan memulai \'%1$s\'</string>
     <string name="pbwinstallhandler_app_item">%1$s (%2$s)</string>
-    <string name="pref_summary_dont_ack_transfers">Jika tidak di-ACK ke band, data aktivitas tidak disimpan. Berguna jika GB digunakan bersama dengan aplikasi lain.</string>
+    <string name="pref_summary_dont_ack_transfers">Jika tidak di-ACK ke band, data aktivitas tidak disimpan. Berguna jika ReadMe digunakan bersama dengan aplikasi lain.</string>
     <string name="abstract_chart_fragment_kind_activity">Aktivitas</string>
     <string name="live_activity_total_steps">Jumlah langkah</string>
     <string name="abstract_chart_fragment_kind_light_sleep">Tidur ringan</string>
@@ -1113,22 +1113,22 @@
     <string name="activity_db_management_autoexport_location">Lokasi tidak dapat dimengerti. Kemungkinan sistem perizinan Anda yang lebih baru. Kemungkinan ekspor otomatis tidak bekerja sekarang.</string>
     <string name="controlcenter_get_heartrate_measurement">Dapatkan pengukuran detak jantung</string>
     <string name="prefs_activity_in_device_card_title_summary">Tampilkan langkah, jarak, atau tidur saat ini pada kartu perangkat</string>
-    <string name="fw_upgrade_notice_miband3">Anda akan memasang perangkat tegar %s pada Mi Band 3 Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_miband3">Anda akan memasang perangkat tegar %s pada Mi Band 3 Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
-    <string name="fw_upgrade_notice_amazfitvergel">Anda akan memasang perangkat tegar %s pada Amazfit Verge Lite Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res, dan akhirnya berkas .gps. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res dan .gps jika berkas ini sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_amazfitvergel">Anda akan memasang perangkat tegar %s pada Amazfit Verge Lite Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res, dan akhirnya berkas .gps. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res dan .gps jika berkas ini sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
-    <string name="miband_firmware_unknown_warning">Firmware ini belum dicoba dan mungkin tidak kompatibel dengan Gadgetbridge. 
-\n 
+    <string name="miband_firmware_unknown_warning">Firmware ini belum dicoba dan mungkin tidak kompatibel dengan ReadMe.
+\n
 \nAnda DIHARUSKAN UNTUK TIDAK flash perangkat tegar ini!</string>
     <string name="open_fw_installer_warning_title">Peringatan</string>
     <string name="open_fw_installer_select_file">Pilih sebuah berkas yang Anda ingin unggah ke perangkat: %s</string>
@@ -1136,7 +1136,7 @@
     <string name="open_fw_installer_connect_minimum_one_device">Mohon hubungkan SETIDAKNYA SATU perangkat yang Anda ingin kirim berkas ke perangkat tersebut.</string>
     <string name="pref_header_other">Lain</string>
     <string name="open_fw_installer_connect_maximum_one_device">Mohon hubungkan HANYA SATU perangkat yang Anda ingin kirim berkas ke perangkat tersebut.</string>
-    <string name="pref_title_minimize_priority">Sembunyikan notifikasi Gadgetbridge</string>
+    <string name="pref_title_minimize_priority">Sembunyikan notifikasi ReadMe</string>
     <string name="pref_summary_notification_filter">Blokir semua notifikasi ketika Jangan Ganggu diaktifkan di ponsel</string>
     <string name="pref_title_pebble_privacy_mode">Mode privasi</string>
     <string name="pref_title_pebble_forceprotocol">Paksa protokol notifikasi</string>
@@ -1208,7 +1208,7 @@
     <string name="activity_type_indoor_ice_skating">Seluncur Es Dalam Ruangan</string>
     <string name="activity_type_boxing">Tinju</string>
     <string name="menuitem_personal_activity_intelligence">Kecerdasan Aktivitas Pribadi</string>
-    <string name="notification_gps_title">Gadgetbridge GPS</string>
+    <string name="notification_gps_title">ReadMe GPS</string>
     <string name="menuitem_countdown">Hitungan mundur</string>
     <string name="note">Catatan</string>
     <string name="qhybrid_second_timezone_offset_relative_to_utc">pergeseran zona waktu kedua relatif ke UTC</string>
@@ -1239,7 +1239,7 @@
     <string name="pref_huami_truncate_fetch_operation_timestamps_title">Kecilkan stempel waktu operasi pendapatan</string>
     <string name="pref_huami_truncate_fetch_operation_timestamps_summary">Kecilkan stempel waktu operasi pendapatan ke menit. Nonaktifkan pengaturan ini untuk tetap dalam detik, jika Anda mengalami masalah saat mendapatkan olahraga sangat pendek.</string>
     <string name="pref_title_dont_ack_transfer">Jangan ACK transfer data aktivitas</string>
-    <string name="pref_summary_keep_data_on_device">Akan menyimpan data aktivitas di perangkat bahkan setelah sinkronisasi. Berguna jika GB digunakan bersama dengan aplikasi lain. Ini dapat mengakibatkan jam tangan kehabisan ruangan dan/atau berhenti menyinkronkan dengan benar.</string>
+    <string name="pref_summary_keep_data_on_device">Akan menyimpan data aktivitas di perangkat bahkan setelah sinkronisasi. Berguna jika ReadMe digunakan bersama dengan aplikasi lain. Ini dapat mengakibatkan jam tangan kehabisan ruangan dan/atau berhenti menyinkronkan dengan benar.</string>
     <string name="miband_prefs_reserve_reminder_calendar">Pengingat untuk disimpan untuk acara masa depan</string>
     <string name="mi2_prefs_button_actions">Tindakan tombol</string>
     <string name="pref_sleep_breathing_quality_monitoring">Pemantauan kualitas pernapasan tidur</string>
@@ -1317,7 +1317,7 @@
     <string name="sony_anc_optimizer_status_finished">Menyelesaikan…</string>
     <string name="sony_speak_to_chat_timeout_standard">Standar (30s)</string>
     <string name="sony_connect_two_devices">Hubungkan ke 2 perangkat bersamaan</string>
-    <string name="share_log_warning">Diingat bahwa Gadgetbridge mencatat berkas yang mungkin berisi banyak informasi pribadi, termasuk tetapi tidak terbatas dengan data kesehatan, pengenal unik (seperti alamat MAC perangkat), preferensi musik, dll. Pertimbangkan untuk menyunting berkas dan menghapus informasi ini sebelum mengirim berkas ke laporan masalah publik.</string>
+    <string name="share_log_warning">Diingat bahwa ReadMe mencatat berkas yang mungkin berisi banyak informasi pribadi, termasuk tetapi tidak terbatas dengan data kesehatan, pengenal unik (seperti alamat MAC perangkat), preferensi musik, dll. Pertimbangkan untuk menyunting berkas dan menghapus informasi ini sebelum mengirim berkas ke laporan masalah publik.</string>
     <string name="preferences_fm_frequency">Frekuensi FM</string>
     <string name="preferences_rtl_settings">Dukungan Kanan Ke Kiri</string>
     <string name="filter_mode">Mode Saring</string>
@@ -1332,8 +1332,8 @@
     <string name="zetime_signaling_vibrate_twice">Getar dua kali</string>
     <string name="pref_title_authkey">Kunci Otentikasi</string>
     <string name="medley">Campuran</string>
-    <string name="title_activity_controlcenter_banglejs_nightly">Bangle.js Gadgetbridge (Nightly)</string>
-    <string name="about_activity_title_banglejs_nightly">Tentang Bangle.js Gadgetbridge (Nightly)</string>
+    <string name="title_activity_controlcenter_banglejs_nightly">Bangle.js ReadMe (Nightly)</string>
+    <string name="about_activity_title_banglejs_nightly">Tentang Bangle.js ReadMe (Nightly)</string>
     <string name="gadgetbridge_running_banglejs_nightly">Nightly Bangle.js berjalan</string>
     <string name="title_activity_LenovoWatch_calibration">Kalibrasi Watch X Plus</string>
     <string name="sony_automatic_power_off">Daya Mati Otomatis</string>
@@ -1351,50 +1351,50 @@
     <string name="descentMeters">Turun</string>
     <string name="steps_streaks">Langkah beruntun</string>
     <string name="appmanager_app_share">Bagikan</string>
-    <string name="fw_upgrade_notice_miband4">Anda akan memasang perangkat tegar %s pada Mi Band 4 Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_miband4">Anda akan memasang perangkat tegar %s pada Mi Band 4 Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
-    <string name="fw_upgrade_notice_miband5">Anda akan memasang perangkat tegar %s pada Mi Band 5 Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_miband5">Anda akan memasang perangkat tegar %s pada Mi Band 5 Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="power_mode_normal">Normal</string>
     <string name="debugactivity_confirm_remove_device_preferences_title">Hapus preferensi perangkat\?</string>
     <string name="debugactivity_confirm_remove_device_preferences">Ini akan mengatur ulang preferensi perangkat untuk semua perangkat yang terhubung. Apakah Anda yakin?</string>
     <string name="appmanager_item_outdated">(lawas)</string>
-    <string name="fw_upgrade_notice_amazfitcor">Anda akan memasang perangkat tegar %s pada Amazfit Cor Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_amazfitcor">Anda akan memasang perangkat tegar %s pada Amazfit Cor Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
-    <string name="fw_upgrade_notice_amazfit_trex">Anda akan memasang perangkat tegar %s pada Amazfit T-Rex Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res, dan akhirnya berkas .gps. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res dan .gps jika berkas ini sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_amazfit_trex">Anda akan memasang perangkat tegar %s pada Amazfit T-Rex Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res, dan akhirnya berkas .gps. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res dan .gps jika berkas ini sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="open_fw_installer_warning_text">Fitur ini dapat mem-brick perangkat Anda. Walaupun ini tidak pernah terjadi ke pengembang siapa pun melalui flashing, ingat bahwa Anda melakukan ini dengan risiko Anda sendiri.</string>
-    <string name="fw_upgrade_notice_amazfit_gtr4">Anda akan memasang perangkat tegar %s pada Amazfit GTR 4 Anda. 
-\n 
-\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip. 
-\n 
+    <string name="fw_upgrade_notice_amazfit_gtr4">Anda akan memasang perangkat tegar %s pada Amazfit GTR 4 Anda.
+\n
+\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
-    <string name="fw_upgrade_notice_amazfitneo">Anda akan memasang perangkat tegar %s pada Amazfit Neo Anda. 
-\n 
-\nGelang Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
+    <string name="fw_upgrade_notice_amazfitneo">Anda akan memasang perangkat tegar %s pada Amazfit Neo Anda.
+\n
+\nGelang Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
-    <string name="miband_firmware_known">Firmware ini telah dicoba dan diketahui kompatibel dengan Gadgetbridge.</string>
+    <string name="miband_firmware_known">Firmware ini telah dicoba dan diketahui kompatibel dengan ReadMe.</string>
     <string name="pref_title_notifications_generic">Dukungan notifikasi generik</string>
     <string name="pref_title_notification_media_ignores_application_list">Daftar abaikan aplikasi notifikasi media</string>
     <string name="pref_summary_transliteration">Aktifkan ini jika perangkat Anda tidak memiliki dukungan untuk fon bahasa Anda</string>
@@ -1402,7 +1402,7 @@
     <string name="pref_title_message_privacy_mode">Mode privasi pesan</string>
     <string name="pref_message_privacy_mode_off">Tampilkan semua konten</string>
     <string name="pref_applications_settings">Daftar aplikasi</string>
-    <string name="pref_summary_expose_hr">Perbolehkan aplikasi lain untuk mengakses data detak jantung saat Gadgetbridge sedang terhubung</string>
+    <string name="pref_summary_expose_hr">Perbolehkan aplikasi lain untuk mengakses data detak jantung saat ReadMe sedang terhubung</string>
     <string name="pref_title_connected_advertisement">Terlihat saat sedang terhubung</string>
     <string name="pref_summary_pebble_mtu_limit">Jika Pebble 2/Pebble LE Anda tidak bekerja sesuai harapan, coba tetapkan pengaturan ini untuk membatasi MTU (jangka absah 20–512)</string>
     <string name="pref_title_pebble_enable_applogs">Aktifkan pencatatan aplikasi jam tangan</string>
@@ -1462,7 +1462,7 @@
     <string name="pref_voice_detect_duration_10">10 detik</string>
     <string name="error_deleting_device">Kesalahan menghapus perangkat: %s</string>
     <string name="open_fw_installer_ensure_device_connected">Pastikan bahwa perangkat %s dihubungkan</string>
-    <string name="pref_summary_datetime_syctimeonconnect">Sinkronkan waktu ke perangkat Gadgetbridge ketika menghubungkan, ketika waktu atau zona waktu berubah di perangkat Android, dan secara berkala</string>
+    <string name="pref_summary_datetime_syctimeonconnect">Sinkronkan waktu ke perangkat ReadMe ketika menghubungkan, ketika waktu atau zona waktu berubah di perangkat Android, dan secara berkala</string>
     <string name="pref_summary_minimize_priority_on">Ikon dalam bilah status dan notifikasi di layar kunci disembunyikan</string>
     <string name="pref_summary_notification_media_ignores_application_list">Proses notifikasi media sebelum daftar aplikasi. Jika preferensi ini tidak dicentang, aplikasi media harus diperbolehkan di daftar aplikasi untuk kendali media bekerja pada perangkat.</string>
     <string name="pref_title_canned_messages_set">Perbarui di perangkat</string>
@@ -1532,14 +1532,14 @@
     <string name="connected">Terhubung</string>
     <string name="test">Uji coba</string>
     <string name="test_notification">Uji coba notifikasi</string>
-    <string name="this_is_a_test_notification_from_gadgetbridge">Ini adalah notifikasi uji coba dari Gadgetbridge</string>
+    <string name="this_is_a_test_notification_from_gadgetbridge">Ini adalah notifikasi uji coba dari ReadMe</string>
     <string name="tap_connected_device_for_app_mananger">Ketuk perangkat terhubung untuk pengelola aplikasi</string>
     <string name="tap_connected_device_for_vibration">Ketuk perangkat terhubung untuk getaran</string>
     <string name="tap_a_device_to_connect">Ketuk sebuah perangkat untuk menghubungkan</string>
     <string name="installation_successful">Terpasang</string>
-    <string name="app_install_info">Anda akan memasang aplikasi berikut: 
-\n 
-\n%1$s 
+    <string name="app_install_info">Anda akan memasang aplikasi berikut:
+\n
+\n%1$s
 \nVersi %2$s oleh %3$s
 \n</string>
     <string name="android_pairing_hint">Gunakan dialog penyandingan Bluetooth Android untuk menyanding perangkat.</string>
@@ -1730,9 +1730,9 @@
     <string name="auto_reconnect_ble_summary">Coba hubungkan ke perangkat secara proaktif secara berkala</string>
     <string name="controlcenter_toggle_details">Alih tampilan</string>
     <string name="controlcenter_folder_name">Nama folder:</string>
-    <string name="steps_streaks_average_steps">Langkah 
+    <string name="steps_streaks_average_steps">Langkah
 \nrata-rata</string>
-    <string name="steps_streaks_achievement_rate">Tingkat 
+    <string name="steps_streaks_achievement_rate">Tingkat
 \npencapaian</string>
     <string name="connection_over_bt_classic">Hubungan melalui Bluetooth klasik</string>
     <string name="controlcenter_set_folder_title">Tetapkan atau buat folder baru</string>
@@ -1746,47 +1746,47 @@
     <string name="quick_alarm">Alarm cepat</string>
     <string name="ascentDistance">Jarak naik</string>
     <string name="gps_bds">GPS + BDS</string>
-    <string name="application_name_banglejs_nightly">Bangle.js Gadgetbridge (Nightly)</string>
-    <string name="about_description_banglejs_nightly">Aplikasi pendamping Android untuk Bangle.js dibuat di atas proyek Gadgetbridge, dengan tambahan akses internet. 
-\n 
+    <string name="application_name_banglejs_nightly">Bangle.js ReadMe (Nightly)</string>
+    <string name="about_description_banglejs_nightly">Aplikasi pendamping Android untuk Bangle.js dibuat di atas proyek Gadgetbridge, dengan tambahan akses internet.
+\n
 \nKarena kebijakan Google Play Store, kami tidak diperbolehkan untuk menambahkan tautan donasi dalam aplikasi sendiri, tetapi jika Anda suka aplikasi ini pertimbangkan untuk berdonasi melalui laman beranda Gadgetbridge di bawah.</string>
-    <string name="application_name_main_nightly">Gadgetbridge (Nightly)</string>
+    <string name="application_name_main_nightly">ReadMe (Nightly)</string>
     <string name="dual_band">Dual Band</string>
-    <string name="fw_upgrade_notice_amazfitgtr">Anda akan memasang perangkat tegar %s pada Amazfit GTR Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res, dan akhirnya berkas .gps. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res dan .gps jika berkas ini sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_amazfitgtr">Anda akan memasang perangkat tegar %s pada Amazfit GTR Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res, dan akhirnya berkas .gps. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res dan .gps jika berkas ini sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
-    <string name="title_activity_controlcenter_banglejs_main">Bangle.js Gadgetbridge</string>
+    <string name="title_activity_controlcenter_banglejs_main">Bangle.js ReadMe</string>
     <string name="about_description_main_nightly">Pengganti untuk aplikasi gawai Android sumber tertutup dari vendor yang bebas dan tanpa awan. Rilis nightly dari Gadgetbridge. Tidak dapat dipasang jika Anda sudah punya aplikasi Gadgetbridge atau Pebble, karena konflik dalam penyedia Pebble.</string>
-    <string name="title_activity_controlcenter_main_nopebble">Gadgetbridge Nightly Tanpa Pebble</string>
+    <string name="title_activity_controlcenter_main_nopebble">ReadMe Nightly Tanpa Pebble</string>
     <string name="about_description_main_nopebble">Pengganti untuk aplikasi gawai Android sumber tertutup dari vendor yang bebas dan tanpa awan. Rilis nightly dari Gadgetbridge. Versi ini mengubah nama penyedia Pebble untuk mencegah konflik sehingga beberapa integrasi terkait dengan Pebble tidak dapat bekerja, tetapi tetap dapat dipasang bersamaan dengan Gadgetbridge yang sudah ada.</string>
     <string name="gps">GPS</string>
-    <string name="fw_upgrade_notice_amazfitgts">Anda akan memasang perangkat tegar %s pada Amazfit GTS Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res, dan akhirnya berkas .gps. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res dan .gps jika berkas ini sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_amazfitgts">Anda akan memasang perangkat tegar %s pada Amazfit GTS Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res, dan akhirnya berkas .gps. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res dan .gps jika berkas ini sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="fw_multi_upgrade_notice">Anda akan memasang perangkat tegar %1$s dan %2$s, daripada yang sudah ada saat ini pada Mi Band Anda.</string>
-    <string name="about_activity_title_main_nightly">Tentang Gadgetbridge Nightly</string>
+    <string name="about_activity_title_main_nightly">Tentang ReadMe Nightly</string>
     <string name="custom">Kustom</string>
     <string name="gps_galileo">GPS + GALILEO</string>
-    <string name="fw_upgrade_notice_amazfit_band7">Anda akan memasang perangkat tegar %s pada Amazfit Band 7 Anda. 
-\n 
-\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip. 
-\n 
+    <string name="fw_upgrade_notice_amazfit_band7">Anda akan memasang perangkat tegar %s pada Amazfit Band 7 Anda.
+\n
+\nGelang Anda akan dinyalakan ulang setelah memasang berkas .zip.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="fw_upgrade_notice_amazfitcor2">Anda akan memasang perangkat tegar %s pada Amazfit Cor 2 Anda. \n \nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw. \n \nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang. \n \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI! \n \nSAMA SEKALI BELUM DICOBA, MUNGKIN ANDA HARUS FLASH SEBUAH FIRMWARE BEATS_W JIKA NAMA PERANGKAT ANDA ADALAH \"Amazfit Band 2\"</string>
-    <string name="fw_upgrade_notice_miband6">Anda akan memasang perangkat tegar %s pada Mi Band 6 Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="fw_upgrade_notice_miband6">Anda akan memasang perangkat tegar %s pada Mi Band 6 Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Gelang Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="pref_title_banglejs_txt_bitmap_size">Ukuran Teks Bitmap</string>
     <string name="pref_summary_banglejs_txt_bitmap_size">Ukuran yang digunakan untuk rendering teks bitmap</string>
@@ -1798,7 +1798,7 @@
     <string name="pref_header_sensors_calibration">Kalibrasi Sensor</string>
     <string name="zetime_title_alarm_signaling">Tetapkan jenis isyarat untuk alarm</string>
     <string name="pref_title_pebble_sync_misfit">Sinkron Misfit</string>
-    <string name="pref_summary_custom_deviceicon">Tampilkan sebuah ikon notifikasi Android spesifik perangkat daripada ikon Gadgetbridge ketika terhubung</string>
+    <string name="pref_summary_custom_deviceicon">Tampilkan sebuah ikon notifikasi Android spesifik perangkat daripada ikon ReadMe ketika terhubung</string>
     <string name="pref_title_autoremove_notifications">Hapus notifikasi yang diabaikan secara otomatis</string>
     <string name="pref_summary_autoremove_notifications">Notifikasi dihapus dari perangkat secara otomatis ketika diabaikan dari ponsel</string>
     <string name="pref_pebble_privacy_mode_content">Geser teks notifikasi di luar layar</string>
@@ -1811,15 +1811,15 @@
     <string name="zetime_prefs_inactivity_sa">Sabtu</string>
     <string name="pref_pebble_privacy_mode_complete">Hanya tampilkan ikon notifikasi</string>
     <string name="pref_gps_satellite_search">Pencarian Satelit</string>
-    <string name="watchface_install_info">Anda akan memasang wajah jam berikut: 
-\n 
-\n%1$s 
+    <string name="watchface_install_info">Anda akan memasang wajah jam berikut:
+\n
+\n%1$s
 \nVersi %2$s oleh %3$s
 \n</string>
     <string name="world_clock_delete_confirm_title">Hapus \'%1$s\'</string>
     <string name="title_activity_world_clock_details">Detail Jam Dunia</string>
     <string name="buttons_on_left">Tombol di kiri</string>
-    <string name="discovery_connected_devices_hint">Buat perangkat Anda dapat ditemukan. Perangkat yang saat ini terhubung biasanya tidak akan ditemukan. Aktifkan lokasi (mis. GPS) di Android 6+. Nonaktifkan Perlindungan Privasi untuk Gadgetbridge, karena mungkin mogok dan memulai ulang ponsel Anda. Jika tidak ada perangkat yang ditemukan setelah beberapa menit, coba lagi setelah memulai ulang perangkat ponsel Anda.</string>
+    <string name="discovery_connected_devices_hint">Buat perangkat Anda dapat ditemukan. Perangkat yang saat ini terhubung biasanya tidak akan ditemukan. Aktifkan lokasi (mis. GPS) di Android 6+. Nonaktifkan Perlindungan Privasi untuk ReadMe, karena mungkin mogok dan memulai ulang ponsel Anda. Jika tidak ada perangkat yang ditemukan setelah beberapa menit, coba lagi setelah memulai ulang perangkat ponsel Anda.</string>
     <string name="discovery_need_to_enter_authkey">Perangkat ini membutuhkan kunci otentikasi rahasia, tekan lama pada perangkat untuk memasukkannya. Baca wiki.</string>
     <string name="pref_screen_notification_profile_calendar">Notifikasi kalender</string>
     <string name="interval_fifteen_minutes">setiap 15 menit</string>
@@ -1876,20 +1876,20 @@
     <string name="pref_title_keep_data_on_device">Simpan data aktivitas di perangkat</string>
     <string name="mi2_prefs_goal_notification_summary">Gelang akan bergetar ketika sasaran langkah dicapai</string>
     <string name="mi2_prefs_button_action_summary">Aktifkan tindakan pada jumlah tekanan tombol yang ditetapkan</string>
-    <string name="charts_min_max_heartrate_popup">Detak jantung terendah: %1$d 
-\nDetak jantung tertinggi: %2$d 
+    <string name="charts_min_max_heartrate_popup">Detak jantung terendah: %1$d
+\nDetak jantung tertinggi: %2$d
 \nIntensitas gerakan:%3$s</string>
     <string name="activity_db_management_empty_db_warning">Peringatan! Dengan menekan tombol ini Anda akan menghapus basis data Anda dan mulai dari awal.</string>
     <string name="dbmanagementactivity_really_delete_entire_db">Benar-benar hapus seluruh basis data\? Semua data aktivitas dan informasi tentang perangkat Anda akan hilang.</string>
     <string name="permission_location">%1$s membutuhkan akses ke lokasi Anda di latar belakang untuk memungkinkan untuk tetap terhubung ke jam tangan Anda bahkan ketika layar Anda mati. \n \nMohon ketuk \'%2$s\' untuk menerima.</string>
     <string name="permission_notification_listener">%1$s membutuhkan akses ke Notifikasi untuk dapat ditampilkan di jam tangan Anda ketika layar ponsel Anda mati. \n \nMohon ketuk \'%2$s\'\' lalu \'%1$s\' dan aktifkan \'Perbolehkan Akses Notifikasi\', lalu ketuk \'Kembali\' untuk kembali ke %1$s.</string>
     <string name="permission_display_over_other_apps">%1$s membutuhkan izin untuk menampilkan di atas aplikasi lain untuk memperbolehkan jam tangan Bangle.js untuk memulai aktivitas melalui intent ketika %1$s berada dalam latar belakang. \n \nIni dapat digunakan untuk memulai sebuah aplikasi musik dan memutarkan lagu, dan banyak hal lain. \n \nMohon ketuk \'%2$s\' lalu \'%1$s\' dan aktifkan \'Izinkan tampil di atas aplikasi lain\', lalu ketuk \'Kembali\' untuk kembali ke %1$s. \n \nUntuk menghentikan %1$s meminta izin pergi ke \'Pengaturan\' dan hapus centang \'Periksa status izin\'. \n \nPastikan untuk memberikan %1$s izin yang dibutuhkan untuk berfungsi sesuai yang Anda harapkan.</string>
-    <string name="activity_db_management_import_export_explanation">Operasi ekspor/impor menggunakan jalur berikut (lihat di bawah) ke sebuah direktori di perangkat Anda. Direktori ini dapat diakses oleh aplikasi Android lain dan komputer Anda. Dicatat, bahwa direktori dan semua berkas yang berisi akan dihapus jika Anda menghapus Gadgetbridge. Data berisi: 
-\n Export_preference - pengaturan global 
+    <string name="activity_db_management_import_export_explanation">Operasi ekspor/impor menggunakan jalur berikut (lihat di bawah) ke sebuah direktori di perangkat Anda. Direktori ini dapat diakses oleh aplikasi Android lain dan komputer Anda. Dicatat, bahwa direktori dan semua berkas yang berisi akan dihapus jika Anda menghapus ReadMe. Data berisi:
+\n Export_preference - pengaturan global
 \n Export_preference_MAC - pengaturan spesifik perangkat
-\n Gadgetbridge - basis data perangkat dan aktivitas
-\n Gadgetbridge_date - basis data yang diekspor pada sebuah tanggal 
-\n *.gpx - rekaman GPS 
+\n ReadMe - basis data perangkat dan aktivitas
+\n ReadMe_date - basis data yang diekspor pada sebuah tanggal
+\n *.gpx - rekaman GPS
 \n *.log - berkas catatan
 \nPastikan Anda sudah tahu tempat untuk mencari berkas yang telah diekspor (atau tempatkan berkas yang Anda ingin impor) di situ:</string>
     <string name="function_enabled">Diaktifkan</string>
@@ -2156,15 +2156,15 @@
     <string name="pref_show_changelog">Tampilkan catatan perubahan saat aplikasi dibuka</string>
     <string name="pref_canned_message">Pesan</string>
     <string name="preferences_miband_1_2_warning">Peringatan: Preferensi ini hanya berlaku pada Mi Band 1 dan 2.</string>
-    <string name="pref_show_changelog_summary">Tampilkan catatan perubahan sejak versi terakhir setelah Gadgetbridge diperbarui</string>
-    <string name="pref_theme_dynamic_colors_not_available_warning">Warna dinamis tidak tersedia pada perangkat Anda, hanya Android 12+ mendukung fitur ini. Gadgetbridge akan menggunakan warna Materia) 3 bawaan.</string>
-    <string name="pref_theme_dynamic_colors_explanation">Catatan: untuk tema warna dinamis, Anda perlu mengaktifkan Warna Wallpaper atau Palet Warma di pengaturan Android 12+ Anda. Jika tidak, Gadgetbridge akan menggunakan warna Material 3 bawaan.</string>
-    <string name="fw_upgrade_notice_amazfitbip3pro">Anda akan memasang perangkat tegar %s pada Amazfit Bip 3 Pro Anda. 
-\n 
-\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw. 
-\n 
-\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang. 
-\n 
+    <string name="pref_show_changelog_summary">Tampilkan catatan perubahan sejak versi terakhir setelah ReadMe diperbarui</string>
+    <string name="pref_theme_dynamic_colors_not_available_warning">Warna dinamis tidak tersedia pada perangkat Anda, hanya Android 12+ mendukung fitur ini. ReadMe akan menggunakan warna Materia) 3 bawaan.</string>
+    <string name="pref_theme_dynamic_colors_explanation">Catatan: untuk tema warna dinamis, Anda perlu mengaktifkan Warna Wallpaper atau Palet Warma di pengaturan Android 12+ Anda. Jika tidak, ReadMe akan menggunakan warna Material 3 bawaan.</string>
+    <string name="fw_upgrade_notice_amazfitbip3pro">Anda akan memasang perangkat tegar %s pada Amazfit Bip 3 Pro Anda.
+\n
+\nPastikan Anda memasang berkas .fw, dan setelah itu berkas .res. Jam tangan Anda akan dinyalakan ulang setelah memasang berkas .fw.
+\n
+\nCatatan: Anda tidak harus memasang .res jika sama persis dengan yang sebelumnya dipasang.
+\n
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="fw_upgrade_notice_amazfit_cheetah_pro">Anda akan memasang perangkat tegar %s pada Amazfit Cheetah Pro Anda.
 \n
@@ -2173,7 +2173,7 @@
 \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="fw_upgrade_notice_zepp_os">Anda akan memasang perangkat tegar %s pada %s Anda. \n \nJam tangan Anda akan dinyalakan ulang setelah memasang berkas .zip. \n \nLANJUTKAN DENGAN RISIKO ANDA SENDIRI!</string>
     <string name="device_experimental">EKSPERIMENTAL</string>
-    <string name="info_menu_structure_set">JSON struktur menu ditetapkan dalam GB</string>
+    <string name="info_menu_structure_set">JSON struktur menu ditetapkan dalam ReadMe</string>
     <string name="error_invalid_menu_structure">JSON struktur menu tidak valid</string>
     <string name="error_menu_companion_not_installed">\'HR Menu Companion\' mungkin belum dipasang</string>
     <string name="button_open_menu_companion">Buka aplikasi pendamping menu</string>
@@ -2218,7 +2218,7 @@
     <string name="prefs_wena3_vibration_step_down">Melangkah Bawah</string>
     <string name="prefs_wena3_vibration_smart_item">Getaran Pintar</string>
     <string name="prefs_wena3_home_icon_name_riiiver">Riiiver</string>
-    <string name="prefs_wena3_hint_background_sync">Perbolehkan Wena untuk meminta Gadgetbridge mengunduh data aktivitas dari perangkat</string>
+    <string name="prefs_wena3_hint_background_sync">Perbolehkan Wena untuk meminta ReadMe mengunduh data aktivitas dari perangkat</string>
     <string name="prefs_wena3_home_icon_name_suica">Saldo Suica</string>
     <string name="prefs_wena3_vibration_strength_item_medium">Sedang</string>
     <string name="prefs_wena3_vibration_continuous">Berkelanjutan</string>
@@ -2546,13 +2546,13 @@
     <string name="uploadwatchfaceoperation_failed">Pemasangan wajah jam gagal</string>
     <string name="pref_force_connection_type_auto">Otomatis</string>
     <string name="pref_force_connection_type_title">Paksa jenis koneksi</string>
-    <string name="pref_force_connection_type_description">Anda dapat memaksakan jenis koneksi jika perangkat Anda tidak merespons ke Gadgetbridge</string>
+    <string name="pref_force_connection_type_description">Anda dapat memaksakan jenis koneksi jika perangkat Anda tidak merespons ke ReadMe</string>
     <string name="pref_force_connection_type_ble">Bluetooth LE</string>
     <string name="widget_screen_delete_confirm_description">Apakah Anda yakin ingin menghapus \'%1$s\'?</string>
     <string name="widget_screen_x">Layar %s</string>
     <string name="widget_layout_single">1 widget</string>
     <string name="auto_reconnect_ble_scan_title">Hubungkan ulang dengan pemindaian BLE</string>
-    <string name="prompt_restart_gadgetbridge">Silakan mulai ulang GB untuk menerapkan.</string>
+    <string name="prompt_restart_gadgetbridge">Silakan mulai ulang ReadMe untuk menerapkan.</string>
     <string name="scan_scanning_all_devices">Memindai semua perangkat</string>
     <string name="notification_channel_scan_service_name">Pindai perangkat</string>
     <string name="device_state_waiting_scan">Menunggu pemindaian perangkat</string>
@@ -2628,7 +2628,7 @@
     <string name="dashboard_settings">Pengaturan dasbor</string>
     <string name="bottom_nav_devices">Perangkat</string>
     <string name="pref_dashboard_first_title">Tampilkan dasbor terlebih dahulu</string>
-    <string name="pref_dashboard_first_summary">Tampilkan dasbor ketika Gadgetbridge dibuka, daripada layar perangkat</string>
+    <string name="pref_dashboard_first_summary">Tampilkan dasbor ketika ReadMe dibuka, daripada layar perangkat</string>
     <string name="pref_dashboard_cards_title">Tampilkan widget pada kartu</string>
     <string name="pref_dashboard_widget_today_title">Bagan aktivitas</string>
     <string name="pref_dashboard_widget_today_24h_title">Mode 24j</string>
@@ -2693,7 +2693,7 @@
     <string name="cyclingPowerAverage">Daya bersepeda rata-rata</string>
     <string name="cyclingPowerMin">Daya bersepeda minimum</string>
     <string name="cyclingPowerMax">Daya bersepeda maksimum</string>
-    <string name="huawei_trusleep_warning">Peringatan: mengaktifkan ini akan membuat semua tidur sebagai tidur ringan di Gadgetbridge! Klik di sini jika Anda menerima hal ini.</string>
+    <string name="huawei_trusleep_warning">Peringatan: mengaktifkan ini akan membuat semua tidur sebagai tidur ringan di ReadMe! Klik di sini jika Anda menerima hal ini.</string>
     <string name="battery_percentage_str">%1$s%%</string>
     <string name="toggle_debug_mode">Saklar mode pengawakutuan</string>
     <string name="toast_setting_requires_reconnect">Pengaturan ini akan diterapkan setelah penghubungan ulang</string>
@@ -2780,7 +2780,7 @@
     <string name="agps_status_current">Saat ini</string>
     <string name="agps_status_error">Kesalahan</string>
     <string name="pref_agps_status">Status AGPS</string>
-    <string name="pref_summary_garmin_default_reply_suffix">Disertakan dengan tambahan set akhiran dalam Gadgetbridge</string>
+    <string name="pref_summary_garmin_default_reply_suffix">Disertakan dengan tambahan set akhiran dalam ReadMe</string>
     <string name="pref_speak_notifications_focus_exclusive_summary_off">Volume pemutaran aplikasi lain akan direndahkan ketika notifikasi ini diucapkan</string>
     <string name="pref_title_notification_times_enabled">Waktu notifikasi</string>
     <string name="pref_summary_notification_times_enabled">Hanya kirim notifikasi pada waktu tertentu</string>

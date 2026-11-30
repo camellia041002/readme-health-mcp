@@ -127,7 +127,6 @@ public class ControlCenterv2 extends AppCompatActivity
             }
         }
     };
-    private boolean pesterWithPermissions = true;
     private final Map<GBDevice, ActivitySample> currentHRSample = new HashMap<>();
 
     public ActivitySample getCurrentHRSample(final GBDevice device) {
@@ -152,7 +151,6 @@ public class ControlCenterv2 extends AppCompatActivity
         AbstractGBActivity.init(this, AbstractGBActivity.NO_ACTIONBAR);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        showHeartbeatSplash(savedInstanceState == null);
 
         GBPrefs prefs = GBApplication.getPrefs();
 
@@ -226,10 +224,10 @@ public class ControlCenterv2 extends AppCompatActivity
         if (toolbar.getOverflowIcon() != null) {
             DrawableCompat.setTint(toolbar.getOverflowIcon(), getResources().getColor(R.color.accent));
         }
-        getWindow().setStatusBarColor(getResources().getColor(R.color.heartbeat_panel));
         getWindow().setNavigationBarColor(getResources().getColor(R.color.heartbeat_background));
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(true);
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightNavigationBars(true);
+        showHeartbeatSplash(savedInstanceState == null);
 
         // Configure ViewPager2 with fragment adapter and default fragment
         viewPager = findViewById(R.id.dashboard_viewpager);
@@ -309,17 +307,10 @@ public class ControlCenterv2 extends AppCompatActivity
         filterLocal.addAction(GBDevice.ACTION_DEVICE_CHANGED);
         LocalBroadcastManager.getInstance(this).registerReceiver(mReceiver, filterLocal);
 
-        // Open the Welcome flow on first run, only check permissions on next runs
+        // Open the Welcome flow on first run. Optional permissions are configured explicitly.
         boolean firstRun = prefs.getBoolean("first_run", true);
         if (firstRun) {
             launchWelcomeActivity();
-        } else {
-            pesterWithPermissions = prefs.getBoolean("permission_pestering", true);
-            if (pesterWithPermissions && !PermissionsUtils.checkAllPermissions(this)) {
-                Intent permissionsIntent = new Intent(this, PermissionsActivity.class);
-                permissionsIntent.putExtra(PermissionsActivity.ARG_SHOW_DO_NOT_ASK_BUTTON, true);
-                startActivity(permissionsIntent);
-            }
         }
 
         GBChangeLog cl = GBChangeLog.createChangeLog(this);
@@ -342,13 +333,18 @@ public class ControlCenterv2 extends AppCompatActivity
      */
     private void showHeartbeatSplash(boolean coldStart) {
         final View overlay = findViewById(R.id.heartbeat_splash_overlay);
+        final int splashColor = getResources().getColor(R.color.heartbeat_background);
+        final int dashboardColor = getResources().getColor(R.color.heartbeat_panel);
         if (overlay == null) {
+            getWindow().setStatusBarColor(dashboardColor);
             return;
         }
         if (!coldStart || !ValueAnimator.areAnimatorsEnabled()) {
+            getWindow().setStatusBarColor(dashboardColor);
             ((ViewGroup) overlay.getParent()).removeView(overlay);
             return;
         }
+        getWindow().setStatusBarColor(splashColor);
 
         final View icon = findViewById(R.id.heartbeat_splash_icon);
         final View title = findViewById(R.id.heartbeat_splash_title);
@@ -389,11 +385,20 @@ public class ControlCenterv2 extends AppCompatActivity
                     wave.setProgress((float) animation.getAnimatedValue()));
             waveAnimator.start();
 
+            ValueAnimator statusBarAnimator = ValueAnimator.ofArgb(splashColor, dashboardColor);
+            statusBarAnimator.setStartDelay(3600);
+            statusBarAnimator.setDuration(420);
+            statusBarAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
+            statusBarAnimator.addUpdateListener(animation ->
+                    getWindow().setStatusBarColor((int) animation.getAnimatedValue()));
+            statusBarAnimator.start();
+
             overlay.animate()
                     .alpha(0f)
                     .setStartDelay(3600)
                     .setDuration(420)
                     .withEndAction(() -> {
+                        getWindow().setStatusBarColor(dashboardColor);
                         if (overlay.getParent() instanceof ViewGroup) {
                             ((ViewGroup) overlay.getParent()).removeView(overlay);
                         }
