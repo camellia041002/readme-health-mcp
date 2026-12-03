@@ -1,6 +1,14 @@
 # Project status
 
-Updated: 2026-12-01
+Updated: 2026-12-03
+
+## 2026-12-03 · v1.0.6 daily screen-time periods and sorting
+
+- The Screen tab shows today's per-app periods at minute precision. The icon in the Today’s apps header opens duration and recency choices.
+- Brief same-app transitions and quick returns from the launcher can be displayed as one period, with the gaps excluded from active time. Brief opens are grouped below longer ones when both are present.
+- Pulling to refresh the Health tab reads Health Connect and waits for the local dashboard update.
+- Android's installed input-method list and each keyboard's declared launcher and settings activities distinguish typing and incidental popups from use of the keyboard's own app screens. Existing usage access covers the feature.
+- The v1.0.5 launcher-label resolution remains in place with package ID as the fallback. The public app keeps its existing package ID and independent signing identity. See the repository changelog for the user-facing release notes.
 
 ## 2026-12-01 · v1.0.5 Android 15 permissions and in-place upgrade
 

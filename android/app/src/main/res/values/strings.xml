@@ -24,6 +24,19 @@
     <string name="screen_time_minutes">%1$d min</string>
     <string name="screen_time_today_total">Total today</string>
     <string name="screen_time_apps">Apps today</string>
+    <string name="screen_time_sort">Sort apps</string>
+    <string name="screen_time_sort_duration">Longest first</string>
+    <string name="screen_time_sort_recent">Recently used</string>
+    <string name="screen_time_input_method_app">%1$s · App screens</string>
+    <string name="screen_time_period">%1$s–%2$s · %3$s</string>
+    <string name="screen_time_less_than_minute">Less than 1 min</string>
+    <string name="screen_time_show_all_periods">Show all periods</string>
+    <plurals name="screen_time_short_periods">
+        <item quantity="one">Brief opening (%d)</item>
+        <item quantity="other">Brief openings (%d)</item>
+    </plurals>
+    <string name="screen_time_periods_expanded">Expanded</string>
+    <string name="screen_time_periods_collapsed">Collapsed</string>
     <string name="bottom_nav_screen_time">Screen</string>
     <string name="readme_today_choose_date">Choose date: Today</string>
     <string name="readme_card_sleep">Sleep</string>

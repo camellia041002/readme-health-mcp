@@ -12,6 +12,9 @@ import android.net.Uri;
 import android.os.Process;
 import android.provider.Settings;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -24,6 +27,17 @@ import java.util.Map;
 public final class ScreenTimeSummary {
     public record AppUsage(String packageName, String label, long millis) { }
     public record Result(long totalMillis, String topAppLabel, long topAppMillis, List<AppUsage> apps) { }
+    public record Period(long startMillis, long endMillis, long millis) {
+        public Period(long startMillis, long endMillis) {
+            this(startMillis, endMillis, endMillis - startMillis);
+        }
+    }
+    public record AppTimeline(String label, long millis, List<Period> periods, boolean inputMethod) {
+        public long lastUsedMillis() {
+            return periods.get(periods.size() - 1).endMillis();
+        }
+    }
+    public record Timeline(long totalMillis, List<AppTimeline> apps) { }
 
     private ScreenTimeSummary() { }
 
@@ -60,6 +74,47 @@ public final class ScreenTimeSummary {
         return between(context, startCalendar.getTimeInMillis(), now);
     }
 
+    public static Timeline todayTimeline(Context context) {
+        final UsageStatsManager manager = (UsageStatsManager) context.getSystemService(Context.USAGE_STATS_SERVICE);
+        if (manager == null) return new Timeline(0, List.of());
+
+        final ZoneId zone = ZoneId.systemDefault();
+        final long now = System.currentTimeMillis();
+        final LocalDate today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate();
+        final long midnight = today.atStartOfDay(zone).toInstant().toEpochMilli();
+        // The preceding day supplies the start of sessions that were already active at midnight.
+        final long lookback = today.minusDays(1).atStartOfDay(zone).toInstant().toEpochMilli();
+        final UsageEvents events = manager.queryEvents(lookback, now);
+        if (events == null) return new Timeline(0, List.of());
+
+        final String homePackage = defaultHomePackage(context);
+        final ScreenTimePeriods periods = new ScreenTimePeriods(midnight, homePackage);
+        final InputMethodUsageFilter inputMethods = InputMethodUsageFilter.from(context);
+        final UsageEvents.Event event = new UsageEvents.Event();
+        while (events.getNextEvent(event)) {
+            final int type = event.getEventType();
+            final String packageName = event.getPackageName();
+            final String className = event.getClassName();
+            if (inputMethods.accepts(type, packageName, className)) {
+                periods.accept(type, packageName, className, event.getTimeStamp());
+            }
+        }
+
+        final String ownPackage = context.getPackageName();
+        final Map<String, String> labels = visibleApplicationLabels(context.getPackageManager());
+        final List<AppTimeline> apps = new ArrayList<>();
+        long total = 0;
+        for (Map.Entry<String, List<Period>> entry : periods.finish(now).entrySet()) {
+            final String packageName = entry.getKey();
+            if (packageName.equals(ownPackage) || packageName.equals(homePackage)) continue;
+            final long duration = entry.getValue().stream().mapToLong(Period::millis).sum();
+            total += duration;
+            apps.add(new AppTimeline(applicationLabel(context, packageName, labels),
+                    duration, List.copyOf(entry.getValue()), inputMethods.isInputMethod(packageName)));
+        }
+        return new Timeline(total, List.copyOf(apps));
+    }
+
     public static Result between(Context context, long start, long end) {
         final UsageStatsManager manager = (UsageStatsManager) context.getSystemService(Context.USAGE_STATS_SERVICE);
         if (manager == null) return new Result(0, "", 0, List.of());
@@ -67,14 +122,18 @@ public final class ScreenTimeSummary {
         final Map<String, Long> foregroundSince = new HashMap<>();
         final Map<String, Long> durations = new HashMap<>();
         final UsageEvents events = manager.queryEvents(start, end);
+        if (events == null) return new Result(0, "", 0, List.of());
+        final InputMethodUsageFilter inputMethods = InputMethodUsageFilter.from(context);
         final UsageEvents.Event event = new UsageEvents.Event();
         while (events.hasNextEvent()) {
             events.getNextEvent(event);
             final String packageName = event.getPackageName();
+            final int type = event.getEventType();
+            if (!inputMethods.accepts(type, packageName, event.getClassName())) continue;
             if (packageName == null) continue;
-            if (event.getEventType() == UsageEvents.Event.ACTIVITY_RESUMED) {
+            if (type == UsageEvents.Event.ACTIVITY_RESUMED) {
                 foregroundSince.put(packageName, event.getTimeStamp());
-            } else if (event.getEventType() == UsageEvents.Event.ACTIVITY_PAUSED) {
+            } else if (type == UsageEvents.Event.ACTIVITY_PAUSED) {
                 final Long started = foregroundSince.remove(packageName);
                 if (started != null && event.getTimeStamp() >= started) {
                     durations.merge(packageName, event.getTimeStamp() - started, Long::sum);

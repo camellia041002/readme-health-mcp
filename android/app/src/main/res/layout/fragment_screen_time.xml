@@ -63,20 +63,37 @@
                 android:visibility="gone" />
         </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:fontFamily="sans-serif-medium"
-            android:text="@string/screen_time_apps"
-            android:textColor="@color/heartbeat_charcoal"
-            android:textSize="18sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/screen_time_apps"
+                android:textColor="@color/heartbeat_charcoal"
+                android:textSize="18sp" />
+
+            <ImageButton
+                android:id="@+id/screen_time_app_sort"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/screen_time_sort"
+                android:src="@drawable/ic_filter_list"
+                android:tint="@color/heartbeat_charcoal" />
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/screen_time_app_list"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="4dp"
             android:background="@drawable/readme_summary_card"
             android:orientation="vertical" />
     </LinearLayout>

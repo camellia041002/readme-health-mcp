@@ -79,7 +79,6 @@ import nodomain.freeyourgadget.gadgetbridge.activities.welcome.WelcomeActivity;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample;
 import nodomain.freeyourgadget.gadgetbridge.model.DeviceService;
-import nodomain.freeyourgadget.gadgetbridge.model.RecordedDataTypes;
 import nodomain.freeyourgadget.gadgetbridge.util.AndroidUtils;
 import nodomain.freeyourgadget.gadgetbridge.util.DeviceHelper;
 import nodomain.freeyourgadget.gadgetbridge.util.GB;
@@ -117,12 +116,6 @@ public class ControlCenterv2 extends AppCompatActivity
                 case DeviceService.ACTION_REALTIME_SAMPLES:
                     final GBDevice device = intent.getParcelableExtra(GBDevice.EXTRA_DEVICE);
                     handleRealtimeSample(device, intent.getSerializableExtra(DeviceService.EXTRA_REALTIME_SAMPLE));
-                    break;
-                case GBDevice.ACTION_DEVICE_CHANGED:
-                    GBDevice dev = intent.getParcelableExtra(GBDevice.EXTRA_DEVICE);
-                    if (dev != null && !dev.isBusy()) {
-                        swipeLayout.setRefreshing(false);
-                    }
                     break;
             }
         }
@@ -275,27 +268,16 @@ public class ControlCenterv2 extends AppCompatActivity
         swipeLayout.setEnabled(prefs.refreshOnSwipe());
         swipeLayout.setOnRefreshListener(() -> {
             if (prefs.refreshOnSwipe()) {
-                List<GBDevice> devices1 = GBApplication.app().getDeviceManager().getDevices();
-                final boolean anyConnected = devices1.stream().anyMatch(GBDevice::isInitialized);
-                if (!anyConnected) {
-                    // No devices are connected at all
-                    GB.toast(getString(R.string.info_no_devices_connected), Toast.LENGTH_LONG, GB.WARN);
-                    swipeLayout.setRefreshing(false);
+                final Fragment page = getSupportFragmentManager().findFragmentByTag("f" + viewPager.getCurrentItem());
+                if (page instanceof DashboardFragment dashboard) {
+                    dashboard.refreshHealthData(() -> swipeLayout.setRefreshing(false));
                     return;
                 }
-                // Fetch activity for all connected devices
-                GBApplication.deviceService().onFetchRecordedData(RecordedDataTypes.TYPE_SYNC);
-
-                // Hide 'refreshing' animation immediately if no devices are connected that support sync
-                final boolean anySupported = devices1.stream().filter(GBDevice::isInitialized)
-                        .anyMatch(dev -> dev.getDeviceCoordinator().supportsDataFetching(dev));
-                if (!anySupported) {
-                    swipeLayout.setRefreshing(false);
-                    GB.toast(getString(R.string.info_no_devices_to_sync), Toast.LENGTH_LONG, GB.WARN);
+                if (page instanceof ScreenTimeFragment screenTime && screenTime.getView() != null) {
+                    screenTime.refreshScreenTime();
                 }
-            } else {
-                swipeLayout.setRefreshing(false);
             }
+            swipeLayout.setRefreshing(false);
         });
 
         // Set up local intent listener
@@ -304,7 +286,6 @@ public class ControlCenterv2 extends AppCompatActivity
         filterLocal.addAction(GBApplication.ACTION_THEME_CHANGE);
         filterLocal.addAction(GBApplication.ACTION_QUIT);
         filterLocal.addAction(DeviceService.ACTION_REALTIME_SAMPLES);
-        filterLocal.addAction(GBDevice.ACTION_DEVICE_CHANGED);
         LocalBroadcastManager.getInstance(this).registerReceiver(mReceiver, filterLocal);
 
         // Open the Welcome flow on first run. Optional permissions are configured explicitly.

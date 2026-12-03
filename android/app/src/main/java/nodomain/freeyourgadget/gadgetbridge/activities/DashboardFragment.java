@@ -112,7 +112,8 @@ public class DashboardFragment extends Fragment implements MenuProvider {
     private DashboardData dashboardData = new DashboardData();
     private boolean isConfigChanged = false;
     private final ExecutorService healthSnapshotExecutor = Executors.newSingleThreadExecutor();
-    private volatile boolean healthSnapshotLoading = false;
+    private boolean healthSnapshotLoading;
+    private Runnable finishHealthRefresh;
     private nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthConnectDashboardSnapshot healthSnapshot;
 
     private ActivityResultLauncher<Intent> calendarLauncher;
@@ -422,17 +423,41 @@ public class DashboardFragment extends Fragment implements MenuProvider {
     private void loadHealthSnapshot() {
         if (healthSnapshotLoading) return;
         healthSnapshotLoading = true;
-        final Context appContext = requireContext().getApplicationContext();
+        final Activity activity = requireActivity();
+        final Context appContext = activity.getApplicationContext();
         healthSnapshotExecutor.execute(() -> {
-            final nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthConnectDashboardSnapshot result =
-                    nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthConnectDashboardSnapshot.load(appContext);
-            if (!isAdded()) return;
-            requireActivity().runOnUiThread(() -> {
-                healthSnapshotLoading = false;
-                healthSnapshot = result;
-                drawReadMeCards();
-            });
+            try {
+                final var result = nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthConnectDashboardSnapshot
+                        .load(appContext);
+                activity.runOnUiThread(() -> {
+                    try {
+                        healthSnapshot = result;
+                        if (getView() != null) drawReadMeCards();
+                    } finally {
+                        finishHealthSnapshotLoad();
+                    }
+                });
+            } catch (RuntimeException e) {
+                LOG.warn("Could not refresh the Health Connect dashboard");
+                activity.runOnUiThread(this::finishHealthSnapshotLoad);
+            }
         });
+    }
+
+    void refreshHealthData(Runnable onComplete) {
+        if (getView() == null) {
+            onComplete.run();
+            return;
+        }
+        finishHealthRefresh = onComplete;
+        loadHealthSnapshot();
+    }
+
+    private void finishHealthSnapshotLoad() {
+        healthSnapshotLoading = false;
+        final Runnable onComplete = finishHealthRefresh;
+        finishHealthRefresh = null;
+        if (onComplete != null) onComplete.run();
     }
 
     private MaterialCardView addReadMeCard(int titleRes, String value, int hintRes) {

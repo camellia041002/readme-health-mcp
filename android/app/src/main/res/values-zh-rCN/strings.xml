@@ -24,6 +24,18 @@
     <string name="screen_time_minutes">%1$d 分钟</string>
     <string name="screen_time_today_total">今日总计</string>
     <string name="screen_time_apps">今日应用</string>
+    <string name="screen_time_sort">排序方式</string>
+    <string name="screen_time_sort_duration">用得最久</string>
+    <string name="screen_time_sort_recent">最近用过</string>
+    <string name="screen_time_input_method_app">%1$s · 应用界面</string>
+    <string name="screen_time_period">%1$s–%2$s · %3$s</string>
+    <string name="screen_time_less_than_minute">不足一分钟</string>
+    <string name="screen_time_show_all_periods">查看全部时段</string>
+    <plurals name="screen_time_short_periods">
+        <item quantity="other">短暂打开（%d 次）</item>
+    </plurals>
+    <string name="screen_time_periods_expanded">已展开</string>
+    <string name="screen_time_periods_collapsed">已收起</string>
     <string name="bottom_nav_screen_time">屏幕</string>
     <string name="readme_today_choose_date">选择日期：今天</string>
     <string name="readme_card_sleep">睡眠</string>

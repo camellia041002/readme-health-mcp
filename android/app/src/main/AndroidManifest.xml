@@ -1264,6 +1264,14 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
         </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <!-- Identify installed input methods and their declared settings screens. -->
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
 
         <!--
              This is required such that the app can query and resolve packages that have written
