@@ -85,7 +85,7 @@
                 android:layout_height="48dp"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/screen_time_sort"
-                android:src="@drawable/ic_filter_list"
+                android:src="@drawable/ic_readme_sort_order"
                 android:tint="@color/heartbeat_charcoal" />
         </LinearLayout>
 

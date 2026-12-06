@@ -22,9 +22,11 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /** Local-only daily foreground-app summary. This never captures screen contents. */
 public final class ScreenTimeSummary {
+    private static final long MIN_APP_PERIOD_MILLIS = 5_000L;
     public record AppUsage(String packageName, String label, long millis) { }
     public record Result(long totalMillis, String topAppLabel, long topAppMillis, List<AppUsage> apps) { }
     public record Period(long startMillis, long endMillis, long millis) {
@@ -75,21 +77,74 @@ public final class ScreenTimeSummary {
     }
 
     public static Timeline todayTimeline(Context context) {
-        final UsageStatsManager manager = (UsageStatsManager) context.getSystemService(Context.USAGE_STATS_SERVICE);
-        if (manager == null) return new Timeline(0, List.of());
-
         final ZoneId zone = ZoneId.systemDefault();
         final long now = System.currentTimeMillis();
         final LocalDate today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate();
         final long midnight = today.atStartOfDay(zone).toInstant().toEpochMilli();
-        // The preceding day supplies the start of sessions that were already active at midnight.
-        final long lookback = today.minusDays(1).atStartOfDay(zone).toInstant().toEpochMilli();
-        final UsageEvents events = manager.queryEvents(lookback, now);
-        if (events == null) return new Timeline(0, List.of());
-
         final String homePackage = defaultHomePackage(context);
-        final ScreenTimePeriods periods = new ScreenTimePeriods(midnight, homePackage);
         final InputMethodUsageFilter inputMethods = InputMethodUsageFilter.from(context);
+        final Map<String, List<Period>> periods = readPeriods(context, midnight, now, homePackage, inputMethods);
+        final Map<String, String> labels = visibleApplicationLabels(context.getPackageManager());
+        final List<AppTimeline> apps = new ArrayList<>();
+        long total = 0;
+        for (Map.Entry<String, List<Period>> entry : periods.entrySet()) {
+            final String packageName = entry.getKey();
+            if (packageName.equals(homePackage)) continue;
+            final boolean inputMethod = inputMethods.isInputMethod(packageName);
+            // Isolated flashes are a weak signal of app usage. Keep confirmed input-method app
+            // screens, since they already passed a more specific launcher/settings check.
+            final List<Period> appPeriods = entry.getValue().stream()
+                    .filter(period -> inputMethod || period.millis() >= MIN_APP_PERIOD_MILLIS)
+                    .collect(Collectors.toList());
+            if (appPeriods.isEmpty()) continue;
+            final long duration = appPeriods.stream().mapToLong(Period::millis).sum();
+            total += duration;
+            apps.add(new AppTimeline(applicationLabel(context, packageName, labels),
+                    duration, List.copyOf(appPeriods), inputMethod));
+        }
+        return new Timeline(total, List.copyOf(apps));
+    }
+
+    public static Result between(Context context, long start, long end) {
+        final String homePackage = defaultHomePackage(context);
+        final InputMethodUsageFilter inputMethods = InputMethodUsageFilter.from(context);
+        final Map<String, List<Period>> periods = readPeriods(context, start, end, homePackage, inputMethods);
+        long total = 0;
+        long top = 0;
+        String topPackage = "";
+        final List<AppUsage> apps = new ArrayList<>();
+        final Map<String, String> visibleLabels = visibleApplicationLabels(context.getPackageManager());
+        for (Map.Entry<String, List<Period>> entry : periods.entrySet()) {
+            final String packageName = entry.getKey();
+            if (packageName.equals(homePackage)) continue;
+            final boolean inputMethod = inputMethods.isInputMethod(packageName);
+            final long value = entry.getValue().stream()
+                    .filter(period -> inputMethod || period.millis() >= MIN_APP_PERIOD_MILLIS)
+                    .mapToLong(Period::millis).sum();
+            // Sub-minute entries round to "0 minutes" and add noise instead of insight.
+            if (value < 60_000L) continue;
+            total += value;
+            apps.add(new AppUsage(packageName, applicationLabel(context, packageName, visibleLabels), value));
+            if (value > top) {
+                top = value;
+                topPackage = packageName;
+            }
+        }
+        apps.sort(Comparator.comparingLong(AppUsage::millis).reversed());
+        return new Result(total, applicationLabel(context, topPackage, visibleLabels), top, List.copyOf(apps));
+    }
+
+    private static Map<String, List<Period>> readPeriods(Context context, long start, long end,
+                                                        String homePackage, InputMethodUsageFilter inputMethods) {
+        final UsageStatsManager manager = context.getSystemService(UsageStatsManager.class);
+        if (manager == null || end <= start) return Map.of();
+        // The preceding day supplies the start of sessions that were already active at midnight.
+        final ZoneId zone = ZoneId.systemDefault();
+        final long lookback = Instant.ofEpochMilli(start).atZone(zone).toLocalDate().minusDays(1)
+                .atStartOfDay(zone).toInstant().toEpochMilli();
+        final UsageEvents events = manager.queryEvents(lookback, end);
+        if (events == null) return Map.of();
+        final ScreenTimePeriods periods = new ScreenTimePeriods(start, homePackage);
         final UsageEvents.Event event = new UsageEvents.Event();
         while (events.getNextEvent(event)) {
             final int type = event.getEventType();
@@ -99,72 +154,7 @@ public final class ScreenTimeSummary {
                 periods.accept(type, packageName, className, event.getTimeStamp());
             }
         }
-
-        final String ownPackage = context.getPackageName();
-        final Map<String, String> labels = visibleApplicationLabels(context.getPackageManager());
-        final List<AppTimeline> apps = new ArrayList<>();
-        long total = 0;
-        for (Map.Entry<String, List<Period>> entry : periods.finish(now).entrySet()) {
-            final String packageName = entry.getKey();
-            if (packageName.equals(ownPackage) || packageName.equals(homePackage)) continue;
-            final long duration = entry.getValue().stream().mapToLong(Period::millis).sum();
-            total += duration;
-            apps.add(new AppTimeline(applicationLabel(context, packageName, labels),
-                    duration, List.copyOf(entry.getValue()), inputMethods.isInputMethod(packageName)));
-        }
-        return new Timeline(total, List.copyOf(apps));
-    }
-
-    public static Result between(Context context, long start, long end) {
-        final UsageStatsManager manager = (UsageStatsManager) context.getSystemService(Context.USAGE_STATS_SERVICE);
-        if (manager == null) return new Result(0, "", 0, List.of());
-
-        final Map<String, Long> foregroundSince = new HashMap<>();
-        final Map<String, Long> durations = new HashMap<>();
-        final UsageEvents events = manager.queryEvents(start, end);
-        if (events == null) return new Result(0, "", 0, List.of());
-        final InputMethodUsageFilter inputMethods = InputMethodUsageFilter.from(context);
-        final UsageEvents.Event event = new UsageEvents.Event();
-        while (events.hasNextEvent()) {
-            events.getNextEvent(event);
-            final String packageName = event.getPackageName();
-            final int type = event.getEventType();
-            if (!inputMethods.accepts(type, packageName, event.getClassName())) continue;
-            if (packageName == null) continue;
-            if (type == UsageEvents.Event.ACTIVITY_RESUMED) {
-                foregroundSince.put(packageName, event.getTimeStamp());
-            } else if (type == UsageEvents.Event.ACTIVITY_PAUSED) {
-                final Long started = foregroundSince.remove(packageName);
-                if (started != null && event.getTimeStamp() >= started) {
-                    durations.merge(packageName, event.getTimeStamp() - started, Long::sum);
-                }
-            }
-        }
-        for (Map.Entry<String, Long> active : foregroundSince.entrySet()) {
-            durations.merge(active.getKey(), Math.max(0, end - active.getValue()), Long::sum);
-        }
-
-        long total = 0;
-        long top = 0;
-        String topPackage = "";
-        final List<AppUsage> apps = new ArrayList<>();
-        final String ownPackage = context.getPackageName();
-        final String homePackage = defaultHomePackage(context);
-        final Map<String, String> visibleLabels = visibleApplicationLabels(context.getPackageManager());
-        for (Map.Entry<String, Long> duration : durations.entrySet()) {
-            if (duration.getKey().equals(ownPackage) || duration.getKey().equals(homePackage)) continue;
-            final long value = duration.getValue();
-            // Sub-minute entries round to "0 minutes" and add noise instead of insight.
-            if (value < 60_000L) continue;
-            total += value;
-            apps.add(new AppUsage(duration.getKey(), applicationLabel(context, duration.getKey(), visibleLabels), value));
-            if (value > top) {
-                top = value;
-                topPackage = duration.getKey();
-            }
-        }
-        apps.sort(Comparator.comparingLong(AppUsage::millis).reversed());
-        return new Result(total, applicationLabel(context, topPackage, visibleLabels), top, List.copyOf(apps));
+        return periods.finish(end);
     }
 
     private static String defaultHomePackage(Context context) {

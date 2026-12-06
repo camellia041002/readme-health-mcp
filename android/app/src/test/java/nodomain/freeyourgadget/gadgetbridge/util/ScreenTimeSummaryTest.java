@@ -2,6 +2,7 @@ package nodomain.freeyourgadget.gadgetbridge.util;
 
 import static android.app.usage.UsageEvents.Event.ACTIVITY_PAUSED;
 import static android.app.usage.UsageEvents.Event.ACTIVITY_RESUMED;
+import static android.app.usage.UsageEvents.Event.ACTIVITY_STOPPED;
 import static android.app.usage.UsageEvents.Event.DEVICE_STARTUP;
 import static android.app.usage.UsageEvents.Event.FOREGROUND_SERVICE_START;
 import static android.app.usage.UsageEvents.Event.KEYGUARD_HIDDEN;
@@ -84,8 +85,23 @@ public class ScreenTimeSummaryTest {
         periods.accept(ACTIVITY_RESUMED, "novel", "Reader", 84_600);
         periods.accept(ACTIVITY_PAUSED, "novel", "Reader", 90_000);
 
-        assertEquals(List.of(new ScreenTimeSummary.Period(26_100, 84_100, 57_800),
+        assertEquals(List.of(new ScreenTimeSummary.Period(26_100, 84_000, 57_700),
                 new ScreenTimeSummary.Period(84_600, 90_000)), periods.finish(92_000).get("novel"));
+    }
+
+    @Test
+    public void aNewAppClosesThePreviousOneEvenWhenItsPauseIsLate() {
+        final ScreenTimePeriods periods = new ScreenTimePeriods(0, "home");
+        periods.accept(ACTIVITY_RESUMED, "first", "Main", 1_000);
+        periods.accept(ACTIVITY_RESUMED, "second", "Main", 10_000);
+        periods.accept(ACTIVITY_PAUSED, "first", "Main", 16_000);
+        periods.accept(ACTIVITY_STOPPED, "second", "Main", 30_000);
+        periods.accept(SCREEN_NON_INTERACTIVE, "android", null, 40_000);
+        periods.accept(SCREEN_INTERACTIVE, "android", null, 46_000);
+
+        assertEquals(Map.of(
+                "first", List.of(new ScreenTimeSummary.Period(1_000, 10_000)),
+                "second", List.of(new ScreenTimeSummary.Period(10_000, 30_000))), periods.finish(60_000));
     }
 
     @Test

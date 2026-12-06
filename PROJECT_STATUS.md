@@ -1,6 +1,12 @@
 # Project status
 
-Updated: 2026-12-03
+Updated: 2026-12-07
+
+## 2026-12-07 · v1.0.7 screen-time grouping and sort menu
+
+- Today’s apps uses paired up/down arrows and a compact sort menu with the selected order checked.
+- Same-app activity separated by at most three minutes is grouped for display. Usage adds only active time, and details that meet within the same displayed minute are combined.
+- A foreground change closes the previous app even if Android delivers its pause later. The local timeline and daily upload share the same screen-state and foreground accounting. ReadMe can appear in its own usage list.
 
 ## 2026-12-03 · v1.0.6 daily screen-time periods and sorting
 

@@ -276,4 +276,19 @@
         <item name="android:textSize">16sp</item>
         <item name="android:textIsSelectable">true</item>
     </style>
+    <style name="ThemeOverlay.ReadMe.SortMenu" parent="">
+        <item name="android:listPopupWindowStyle">@style/Widget.ReadMe.SortMenu</item>
+        <item name="android:dropDownListViewStyle">@style/Widget.ReadMe.SortMenuList</item>
+    </style>
+
+    <style name="Widget.ReadMe.SortMenu" parent="@android:style/Widget.Material.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/readme_sort_menu_background</item>
+        <item name="android:popupElevation">6dp</item>
+    </style>
+
+    <style name="Widget.ReadMe.SortMenuList" parent="@android:style/Widget.Material.ListView.DropDown">
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">0dp</item>
+        <item name="android:padding">0dp</item>
+    </style>
 </resources>

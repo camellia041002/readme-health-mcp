@@ -1,9 +1,11 @@
 package nodomain.freeyourgadget.gadgetbridge.activities;
 
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -27,6 +29,7 @@ import nodomain.freeyourgadget.gadgetbridge.util.ScreenTimeSummary;
 
 import java.text.SimpleDateFormat;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
@@ -37,6 +40,7 @@ import java.util.stream.Collectors;
 public class ScreenTimeFragment extends Fragment {
     private static final int PREVIEW_PERIODS = 3;
     private static final long MINUTE_MILLIS = 60_000L;
+    private static final long MAX_GROUP_GAP_MILLIS = 3 * MINUTE_MILLIS;
     private static final String SORT_RECENT = "sortRecent";
     private static final Comparator<ScreenTimeSummary.AppTimeline> BY_DURATION = Comparator
             .comparingLong(ScreenTimeSummary.AppTimeline::millis).reversed()
@@ -53,6 +57,8 @@ public class ScreenTimeFragment extends Fragment {
     private List<ScreenTimeSummary.AppTimeline> apps = List.of();
     private boolean sortRecent;
     private Runnable collapseExpanded;
+
+    private record PeriodGroup(ScreenTimeSummary.Period span, List<ScreenTimeSummary.Period> periods) { }
 
     @Nullable @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -126,14 +132,14 @@ public class ScreenTimeFragment extends Fragment {
     }
 
     private void showSortMenu() {
-        final ListPopupWindow menu = new ListPopupWindow(requireContext());
+        final var menuContext = new ContextThemeWrapper(requireContext(), R.style.ThemeOverlay_ReadMe_SortMenu);
+        final ListPopupWindow menu = new ListPopupWindow(menuContext);
         menu.setAnchorView(sort);
         menu.setDropDownGravity(Gravity.END);
-        menu.setContentWidth(dp(172));
-        menu.setVerticalOffset(dp(4));
+        menu.setContentWidth(dp(156));
+        menu.setVerticalOffset(-dp(4));
         menu.setModal(true);
-        menu.setBackgroundDrawable(ContextCompat.getDrawable(requireContext(), R.drawable.readme_summary_card));
-        menu.setAdapter(new ArrayAdapter<>(requireContext(), R.layout.item_screen_time_sort, List.of(
+        menu.setAdapter(new ArrayAdapter<>(menuContext, R.layout.item_screen_time_sort, List.of(
                 getString(R.string.screen_time_sort_duration), getString(R.string.screen_time_sort_recent))));
         menu.setOnItemClickListener((parent, item, position, id) -> {
             menu.dismiss();
@@ -148,9 +154,6 @@ public class ScreenTimeFragment extends Fragment {
         if (options != null) {
             options.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
             options.setItemChecked(sortRecent ? 1 : 0, true);
-            options.setDivider(null);
-            options.setPadding(0, dp(6), 0, dp(6));
-            options.setClipToPadding(true);
         }
     }
 
@@ -210,7 +213,7 @@ public class ScreenTimeFragment extends Fragment {
                 return;
             }
             if (collapseExpanded != null) collapseExpanded.run();
-            renderPeriods(details, app.periods(), PREVIEW_PERIODS);
+            renderGroups(details, groupPeriods(app.periods()), PREVIEW_PERIODS);
             details.setVisibility(View.VISIBLE);
             arrow.setImageResource(R.drawable.ic_readme_chevron_down);
             ViewCompat.setStateDescription(row, getString(R.string.screen_time_periods_expanded));
@@ -219,26 +222,58 @@ public class ScreenTimeFragment extends Fragment {
         appList.addView(group);
     }
 
-    private void renderPeriods(LinearLayout details, List<ScreenTimeSummary.Period> periods, int limit) {
+    private static List<PeriodGroup> groupPeriods(List<ScreenTimeSummary.Period> periods) {
+        final List<PeriodGroup> groups = new ArrayList<>();
+        for (int first = 0; first < periods.size();) {
+            final ScreenTimeSummary.Period initial = periods.get(first);
+            final List<ScreenTimeSummary.Period> visiblePeriods = new ArrayList<>();
+            visiblePeriods.add(initial);
+            int next = first + 1;
+            long end = initial.endMillis();
+            long active = initial.millis();
+            while (next < periods.size()) {
+                final ScreenTimeSummary.Period period = periods.get(next);
+                if (period.startMillis() - end > MAX_GROUP_GAP_MILLIS) break;
+                final int lastIndex = visiblePeriods.size() - 1;
+                final ScreenTimeSummary.Period previous = visiblePeriods.get(lastIndex);
+                // A break within one displayed minute has no distinct boundary in the UI.
+                if (previous.endMillis() / MINUTE_MILLIS == period.startMillis() / MINUTE_MILLIS) {
+                    visiblePeriods.set(lastIndex, new ScreenTimeSummary.Period(
+                            previous.startMillis(), period.endMillis(), previous.millis() + period.millis()));
+                } else {
+                    visiblePeriods.add(period);
+                }
+                end = period.endMillis();
+                active += period.millis();
+                next++;
+            }
+            final var span = new ScreenTimeSummary.Period(initial.startMillis(), end, active);
+            groups.add(new PeriodGroup(span, visiblePeriods));
+            first = next;
+        }
+        return groups;
+    }
+
+    private void renderGroups(LinearLayout details, List<PeriodGroup> groups, int limit) {
         details.removeAllViews();
-        final List<ScreenTimeSummary.Period> longer = periods.stream()
-                .filter(period -> period.millis() >= MINUTE_MILLIS).collect(Collectors.toList());
-        final List<ScreenTimeSummary.Period> primary = longer.isEmpty() ? periods : longer;
-        addPeriods(details, primary, limit);
+        final List<PeriodGroup> longer = groups.stream()
+                .filter(group -> group.span().millis() >= MINUTE_MILLIS).collect(Collectors.toList());
+        final List<PeriodGroup> primary = longer.isEmpty() ? groups : longer;
+        addGroups(details, primary, limit);
         if (limit < primary.size()) {
             addPeriodAction(details, getString(R.string.screen_time_show_all_periods),
-                    view -> renderPeriods(details, periods, primary.size()));
+                    view -> renderGroups(details, groups, primary.size()));
         }
-        if (!longer.isEmpty() && longer.size() < periods.size()) {
-            final List<ScreenTimeSummary.Period> shortPeriods = periods.stream()
-                    .filter(period -> period.millis() < MINUTE_MILLIS).collect(Collectors.toList());
+        if (!longer.isEmpty() && longer.size() < groups.size()) {
+            final List<PeriodGroup> shortPeriods = groups.stream()
+                    .filter(group -> group.span().millis() < MINUTE_MILLIS).collect(Collectors.toList());
             final LinearLayout shortList = new LinearLayout(requireContext());
             shortList.setOrientation(LinearLayout.VERTICAL);
             shortList.setVisibility(View.GONE);
             final TextView toggle = addPeriodAction(details, getResources().getQuantityString(
                     R.plurals.screen_time_short_periods, shortPeriods.size(), shortPeriods.size()), view -> {
                 final boolean expand = shortList.getVisibility() != View.VISIBLE;
-                if (expand && shortList.getChildCount() == 0) addPeriods(shortList, shortPeriods, shortPeriods.size());
+                if (expand && shortList.getChildCount() == 0) addGroups(shortList, shortPeriods, shortPeriods.size());
                 shortList.setVisibility(expand ? View.VISIBLE : View.GONE);
                 ViewCompat.setStateDescription(view, getString(expand
                         ? R.string.screen_time_periods_expanded : R.string.screen_time_periods_collapsed));
@@ -248,20 +283,61 @@ public class ScreenTimeFragment extends Fragment {
         }
     }
 
-    private void addPeriods(LinearLayout details, List<ScreenTimeSummary.Period> periods, int limit) {
+    private void addGroups(LinearLayout details, List<PeriodGroup> groups, int limit) {
         final SimpleDateFormat time = new SimpleDateFormat("HH:mm", Locale.getDefault());
-        final int shown = Math.min(limit, periods.size());
+        final int shown = Math.min(limit, groups.size());
         for (int index = 0; index < shown; index++) {
-            final ScreenTimeSummary.Period period = periods.get(periods.size() - 1 - index);
-            final TextView line = new TextView(requireContext());
-            line.setText(getString(R.string.screen_time_period,
-                    time.format(new Date(period.startMillis())), time.format(new Date(period.endMillis())),
-                    formatDuration(period.millis())));
-            line.setTextColor(ContextCompat.getColor(requireContext(), R.color.heartbeat_dim));
-            line.setTextSize(14);
-            line.setPadding(0, dp(5), 0, dp(5));
+            final PeriodGroup group = groups.get(groups.size() - 1 - index);
+            final TextView line = periodLine(group.span(), time);
             details.addView(line);
+            if (group.periods().size() > 1) addGroupDetails(details, line, group.periods(), time);
         }
+    }
+
+    private TextView periodLine(ScreenTimeSummary.Period period, SimpleDateFormat time) {
+        final TextView line = new TextView(requireContext());
+        line.setText(getString(R.string.screen_time_period, time.format(new Date(period.startMillis())),
+                time.format(new Date(period.endMillis())), formatDuration(period.millis())));
+        line.setTextColor(ContextCompat.getColor(requireContext(), R.color.heartbeat_dim));
+        line.setTextSize(14);
+        line.setPadding(0, dp(5), 0, dp(5));
+        return line;
+    }
+
+    private void addGroupDetails(LinearLayout details, TextView line,
+                                 List<ScreenTimeSummary.Period> periods, SimpleDateFormat time) {
+        final LinearLayout subPeriods = new LinearLayout(requireContext());
+        subPeriods.setOrientation(LinearLayout.VERTICAL);
+        subPeriods.setPaddingRelative(dp(14), 0, 0, dp(4));
+        line.setMinHeight(dp(48));
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.setFocusable(true);
+        line.setCompoundDrawablePadding(dp(8));
+        setPeriodGroupArrow(line, false);
+        line.setOnClickListener(view -> {
+            final boolean expand = subPeriods.getParent() == null;
+            if (expand) {
+                if (subPeriods.getChildCount() == 0) {
+                    for (ScreenTimeSummary.Period period : periods) subPeriods.addView(periodLine(period, time));
+                }
+                details.addView(subPeriods, details.indexOfChild(line) + 1);
+            } else {
+                details.removeView(subPeriods);
+            }
+            setPeriodGroupArrow(line, expand);
+        });
+    }
+
+    private void setPeriodGroupArrow(TextView line, boolean expanded) {
+        final Drawable arrow = ContextCompat.getDrawable(requireContext(),
+                expanded ? R.drawable.ic_readme_chevron_down : R.drawable.ic_readme_chevron_right);
+        if (arrow != null) {
+            arrow.setTint(ContextCompat.getColor(requireContext(), R.color.heartbeat_dim));
+            arrow.setBounds(0, 0, dp(16), dp(16));
+        }
+        line.setCompoundDrawablesRelative(null, null, arrow, null);
+        ViewCompat.setStateDescription(line, getString(
+                expanded ? R.string.screen_time_periods_expanded : R.string.screen_time_periods_collapsed));
     }
 
     private TextView addPeriodAction(LinearLayout details, String text, View.OnClickListener action) {

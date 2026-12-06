@@ -2,6 +2,7 @@ package nodomain.freeyourgadget.gadgetbridge.util;
 
 import static android.app.usage.UsageEvents.Event.ACTIVITY_PAUSED;
 import static android.app.usage.UsageEvents.Event.ACTIVITY_RESUMED;
+import static android.app.usage.UsageEvents.Event.ACTIVITY_STOPPED;
 import static android.app.usage.UsageEvents.Event.DEVICE_SHUTDOWN;
 import static android.app.usage.UsageEvents.Event.DEVICE_STARTUP;
 import static android.app.usage.UsageEvents.Event.KEYGUARD_HIDDEN;
@@ -23,12 +24,13 @@ final class ScreenTimePeriods {
 
     private final long startOfDay;
     private final String homePackage;
-    private final Map<String, Set<String>> resumedActivities = new HashMap<>();
-    private final Map<String, OpenPeriod> openPeriods = new HashMap<>();
+    private final Set<String> foregroundActivities = new HashSet<>();
     private final Map<String, List<ScreenTimeSummary.Period>> periods = new HashMap<>();
     private boolean interactive = true;
     private boolean unlocked = true;
     private String lastForegroundPackage;
+    private String foregroundPackage;
+    private OpenPeriod openPeriod;
 
     ScreenTimePeriods(long startOfDay, String homePackage) {
         this.startOfDay = startOfDay;
@@ -39,19 +41,25 @@ final class ScreenTimePeriods {
         switch (type) {
             case ACTIVITY_RESUMED -> {
                 if (packageName == null) return;
-                resumedActivities.computeIfAbsent(packageName, ignored -> new HashSet<>()).add(activity);
+                if (!packageName.equals(foregroundPackage)) {
+                    // A new foreground package ends the old one even if its pause arrives late.
+                    closeForeground(timestamp);
+                    foregroundActivities.clear();
+                    foregroundPackage = packageName;
+                }
+                foregroundActivities.add(activity);
                 if (interactive && unlocked) {
                     final boolean followsSameApp = packageName.equals(lastForegroundPackage);
-                    openPeriods.putIfAbsent(packageName, new OpenPeriod(timestamp, followsSameApp));
+                    if (openPeriod == null) openPeriod = new OpenPeriod(timestamp, followsSameApp);
                     // Going briefly to the launcher can be a short interruption of the same visit.
                     if (!packageName.equals(homePackage)) lastForegroundPackage = packageName;
                 }
             }
-            case ACTIVITY_PAUSED -> {
-                final Set<String> activities = resumedActivities.get(packageName);
-                if (activities != null && activities.remove(activity) && activities.isEmpty()) {
-                    resumedActivities.remove(packageName);
-                    close(packageName, openPeriods.remove(packageName), timestamp);
+            case ACTIVITY_PAUSED, ACTIVITY_STOPPED -> {
+                if (packageName != null && packageName.equals(foregroundPackage)
+                        && foregroundActivities.remove(activity) && foregroundActivities.isEmpty()) {
+                    closeForeground(timestamp);
+                    foregroundPackage = null;
                 }
             }
             case SCREEN_INTERACTIVE, SCREEN_NON_INTERACTIVE -> {
@@ -64,8 +72,9 @@ final class ScreenTimePeriods {
             }
             case DEVICE_SHUTDOWN, DEVICE_STARTUP -> {
                 // The end of a session interrupted by a restart is unknown.
-                openPeriods.clear();
-                resumedActivities.clear();
+                openPeriod = null;
+                foregroundPackage = null;
+                foregroundActivities.clear();
                 lastForegroundPackage = null;
                 interactive = true;
                 unlocked = true;
@@ -76,18 +85,20 @@ final class ScreenTimePeriods {
 
     private void updateScreenState(long timestamp) {
         if (interactive && unlocked) {
-            for (String packageName : resumedActivities.keySet()) {
-                openPeriods.putIfAbsent(packageName, new OpenPeriod(timestamp, false));
-            }
+            if (foregroundPackage != null && openPeriod == null) openPeriod = new OpenPeriod(timestamp, false);
         } else {
-            openPeriods.forEach((packageName, start) -> close(packageName, start, timestamp));
-            openPeriods.clear();
+            closeForeground(timestamp);
             lastForegroundPackage = null;
         }
     }
 
+    private void closeForeground(long timestamp) {
+        if (openPeriod == null) return;
+        close(foregroundPackage, openPeriod, timestamp);
+        openPeriod = null;
+    }
+
     private void close(String packageName, OpenPeriod start, long end) {
-        if (start == null) return;
         final long clippedStart = Math.max(startOfDay, start.startMillis());
         if (clippedStart >= end) return;
 
@@ -107,8 +118,7 @@ final class ScreenTimePeriods {
     }
 
     Map<String, List<ScreenTimeSummary.Period>> finish(long now) {
-        openPeriods.forEach((packageName, start) -> close(packageName, start, now));
-        openPeriods.clear();
+        closeForeground(now);
         return periods;
     }
 }
