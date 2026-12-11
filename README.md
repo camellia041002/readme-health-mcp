@@ -2,9 +2,9 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-ReadMe 是一套自托管、只读的健康数据桥，让支持 MCP 的 Chat 端和 Agent 端能够查询 Android Health Connect 中已有的数据。
+ReadMe 是一套自托管的 Android 数据桥，让支持 MCP 的助手读取 Health Connect 中已有的健康数据，也可以为手机设置一次性系统闹钟。
 
-当前 Android 安装包可从 [v1.0.5 发布页](https://github.com/camellia041002/readme-health-mcp/releases/tag/v1.0.5)下载。v1.0.4 可直接覆盖升级，应用数据与已授予权限会保留。
+Android 安装包可从 [GitHub Releases](https://github.com/camellia041002/readme-health-mcp/releases/latest) 下载。已有公开版可覆盖升级，应用数据与已授予权限会保留。
 
 ```text
 手环或手表 → 官方健康 App → Health Sync → Health Connect
@@ -24,6 +24,12 @@ ReadMe 是一套自托管、只读的健康数据桥，让支持 MCP 的 Chat �
 这套方案不会替换设备原有的官方链路。手环仍然由官方健康 App 管理和同步，ReadMe 只是在 Health Connect 旁边增加一条供小机使用的只读数据通道。
 
 Android App 同时提供本地健康看板，也可以选择读取各应用的前台使用时长。屏幕使用时间权限完全独立，不授权就不会读取或上传这部分数据。
+
+## 手机闹钟
+
+助手通过自托管服务器给 Android 系统「时钟」设置一次性闹钟。ReadMe 的「手机闹钟」看板会显示请求来源、响铃时间和手机回执。手机配对后，在接收设置里启用即可单独使用这项功能。 [安装、部署与接入说明](docs/PHONE-ALARMS.zh-CN.md)
+
+完整 APK 已集成接收器。你也可以把 [Android 接收模块](android/alarm-receiver/) 引用到自己能修改和构建的 App 中。
 
 ## 可以读取什么
 

@@ -63,6 +63,7 @@ data class HealthConnectDashboardSnapshot(
         @Volatile private var cache: HealthConnectDashboardSnapshot? = null
         @JvmStatic fun cached(): HealthConnectDashboardSnapshot? = cache
         @JvmStatic
+        @Throws(InterruptedException::class)
         fun load(context: Context): HealthConnectDashboardSnapshot = runBlocking {
             val previous = cache
             val client = HealthConnectClientProvider.healthConnectInit(context)

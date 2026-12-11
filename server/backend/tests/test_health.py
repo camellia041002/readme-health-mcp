@@ -79,7 +79,7 @@ async def test_status_endpoint_returns_counts_with_auth():
 @pytest.mark.asyncio
 async def test_schema_version_and_metric_points_table_exist():
     await init_db()
-    assert (await fetch_one("SELECT schema_version FROM schema_meta WHERE id = 1"))["schema_version"] == 11
+    assert (await fetch_one("SELECT schema_version FROM schema_meta WHERE id = 1"))["schema_version"] == 13
     assert await fetch_one("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'metric_points'") is not None
 
 

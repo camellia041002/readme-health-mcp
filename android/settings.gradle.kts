@@ -33,5 +33,6 @@ dependencyResolutionManagement {
 rootProject.name = "Gadgetbridge"
 
 include(":app")
+include(":alarm-receiver")
 include(":GBDaoGenerator")
 include(":FitCodeGenerator")

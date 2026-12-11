@@ -65,6 +65,8 @@ services:
       HEALTHQUERY_SESSION_SECRET_FILE: /run/secrets/session_secret
       HEALTHQUERY_AUTH_HEADER: X-Webhook-Token
       HEALTHQUERY_LOG_LEVEL: INFO
+      README_ALARM_DEVICE_ID: ${README_ALARM_DEVICE_ID:-}
+      README_ALARM_AGENTS: ${README_ALARM_AGENTS:-}
 volumes:
   healthquery-data:
     name: ${HEALTHQUERY_DATA_VOLUME:-healthquery-data}

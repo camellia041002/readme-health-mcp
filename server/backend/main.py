@@ -14,6 +14,8 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from phone_alarm.mcp import alarm_mcp_app, mcp_path as alarm_mcp_path
+from phone_alarm.router import router as phone_alarm_router
 from routers.browser_auth import router as browser_auth_router
 from routers.devices import router as devices_router
 from routers.health import router as health_router
@@ -49,7 +51,7 @@ async def lifespan(app: FastAPI):
     await prune_expired_sessions()
     retention = await prune_expired_health_data()
     logger.info("Applied health-data retention policy", extra={"counts": retention})
-    async with mcp_app.lifespan(app):
+    async with mcp_app.lifespan(app), alarm_mcp_app.lifespan(app):
         yield
     logger.info("Stopping HealthQuery backend")
 
@@ -96,6 +98,7 @@ if startup_settings.cors_origins:
 app.include_router(health_router)
 app.include_router(browser_auth_router)
 app.include_router(devices_router)
+app.include_router(phone_alarm_router)
 app.include_router(mcp_admin_router)
 app.include_router(mcp_metadata_router)
 app.include_router(read_router)
@@ -104,6 +107,7 @@ app.include_router(webhook_router)
 # protected-resource URL. Register the exact path before the mount/SPA routes.
 app.router.routes.append(Route("/mcp", mcp_exact_app, methods=["GET", "POST", "DELETE"], include_in_schema=False))
 app.mount("/mcp", mcp_app)
+app.router.routes.append(Route(alarm_mcp_path, alarm_mcp_app, methods=["GET", "POST", "DELETE"], include_in_schema=False))
 
 if startup_settings.production:
     async def disabled_api_documentation(request):  # type: ignore[no-untyped-def]

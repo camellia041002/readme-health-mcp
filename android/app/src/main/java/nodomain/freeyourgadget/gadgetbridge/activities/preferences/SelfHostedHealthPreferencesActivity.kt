@@ -18,9 +18,11 @@ package nodomain.freeyourgadget.gadgetbridge.activities.preferences
 
 import android.content.Intent
 import android.database.Cursor
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
+import android.provider.Settings
 import android.view.View
 import android.widget.Toast
 import androidx.preference.EditTextPreference
@@ -28,11 +30,13 @@ import androidx.preference.ListPreference
 import androidx.preference.MultiSelectListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.SwitchPreferenceCompat
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.work.Data
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequest
 import androidx.work.WorkManager
+import io.github.readmehealthmcp.alarm.PhoneAlarmReceiver
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.BuildConfig
 import nodomain.freeyourgadget.gadgetbridge.R
@@ -56,6 +60,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class SelfHostedHealthPreferencesActivity : AbstractSettingsActivityV2() {
     override fun newFragment(): PreferenceFragmentCompat = SelfHostedHealthPreferencesFragment()
+
+    companion object {
+        const val EXTRA_SHOW_ALARM_RECEIVER = "show_phone_alarm_receiver"
+    }
+
 
     class SelfHostedHealthPreferencesFragment : AbstractPreferenceFragment() {
 
@@ -88,6 +97,7 @@ class SelfHostedHealthPreferencesActivity : AbstractSettingsActivityV2() {
 
             setupEnabledSwitch()
             setupUrl()
+            setupAlarmReceiver()
             setupInterval()
             setupDeviceSelection()
             setupActions()
@@ -95,6 +105,9 @@ class SelfHostedHealthPreferencesActivity : AbstractSettingsActivityV2() {
 
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
             super.onViewCreated(view, savedInstanceState)
+            if (requireActivity().intent.getBooleanExtra(EXTRA_SHOW_ALARM_RECEIVER, false)) {
+                scrollToPreference("readme_remote_alarms")
+            }
 
             // The worker writes its outcome to preferences, so "Upload now" reports back on this
             // screen instead of only on the next visit.
@@ -107,6 +120,44 @@ class SelfHostedHealthPreferencesActivity : AbstractSettingsActivityV2() {
             super.onResume()
             updateStatusSummary()
             updateUrlSummary()
+            PhoneAlarmReceiver.startIfEnabled(requireContext())
+            updateAlarmPermissionSummary()
+        }
+
+        private fun setupAlarmReceiver() {
+            val context = requireContext()
+            findPreference<SwitchPreferenceCompat>("readme_remote_alarms")?.apply {
+                isChecked = PhoneAlarmReceiver.enabled(context)
+                setOnPreferenceChangeListener { _, newValue ->
+                    val enabled = newValue == true
+                    if (enabled && HealthQueryConnectionStore(context).load() == null) {
+                        GB.toast(context, R.string.readme_clock_link_pair_first, Toast.LENGTH_LONG, GB.WARN)
+                        return@setOnPreferenceChangeListener false
+                    }
+                    PhoneAlarmReceiver.setEnabled(context, enabled)
+                    if (enabled && !Settings.canDrawOverlays(context)) openAlarmPermission()
+                    true
+                }
+            }
+            findPreference<Preference>("readme_clock_permission")?.setOnPreferenceClickListener {
+                openAlarmPermission()
+                true
+            }
+        }
+
+        private fun updateAlarmPermissionSummary() {
+            findPreference<Preference>("readme_clock_permission")
+                ?.setSummary(if (Settings.canDrawOverlays(requireContext())) {
+                    R.string.readme_clock_link_permission_granted
+                } else R.string.readme_clock_link_permission_summary)
+        }
+
+        private fun openAlarmPermission() {
+            val action = Settings.ACTION_MANAGE_OVERLAY_PERMISSION
+            val uri = Uri.parse("package:${requireContext().packageName}")
+            runCatching { startActivity(Intent(action, uri)) }.recoverCatching {
+                startActivity(Intent(action))
+            }
         }
 
         /**

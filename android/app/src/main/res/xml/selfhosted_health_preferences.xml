@@ -33,6 +33,24 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:title="@string/readme_clock_history_title"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="readme_remote_alarms"
+            android:persistent="false"
+            android:title="@string/readme_clock_link_title"
+            android:summary="@string/readme_clock_link_summary"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="readme_clock_permission"
+            android:title="@string/readme_clock_link_permission"
+            android:summary="@string/readme_clock_link_permission_summary"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="pref_key_selfhosted_health_sync"
         android:title="@string/pref_header_sync"
         app:iconSpaceReserved="false">

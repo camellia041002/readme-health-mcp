@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="readme_clock_meta">#68645A</color>
+    <color name="readme_clock_accent">#A65035</color>
+    <color name="readme_clock_confirmed">#3F6755</color>
+    <color name="readme_clock_handed_off">#405E83</color>
+    <color name="readme_clock_unconfirmed">#83591E</color>
+    <color name="readme_clock_failed">#923F41</color>
+</resources>

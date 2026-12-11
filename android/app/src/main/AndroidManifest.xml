@@ -222,6 +222,11 @@
             android:label="@string/reader_access_title"
             android:parentActivityName=".activities.ControlCenterv2" />
         <activity
+            android:name=".activities.PhoneAlarmHistoryActivity"
+            android:exported="false"
+            android:theme="@style/GadgetbridgeTheme.NoActionBar"
+            android:parentActivityName=".activities.ControlCenterv2" />
+        <activity
             android:name=".activities.selfhostedhealth.SelfHostedHealthLogDetailActivity"
             android:label="@string/selfhosted_health_log_detail_title"
             android:parentActivityName=".activities.selfhostedhealth.SelfHostedHealthLogActivity" />

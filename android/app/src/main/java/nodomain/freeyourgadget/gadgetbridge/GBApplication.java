@@ -20,6 +20,10 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge;
 
+import io.github.readmehealthmcp.alarm.AlarmConnection;
+import io.github.readmehealthmcp.alarm.PhoneAlarmReceiver;
+import nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthQueryConnectionStore;
+
 import static nodomain.freeyourgadget.gadgetbridge.util.GB.NOTIFICATION_CHANNEL_HIGH_PRIORITY_ID;
 import static nodomain.freeyourgadget.gadgetbridge.util.GB.NOTIFICATION_ID_ERROR;
 
@@ -226,6 +230,10 @@ public class GBApplication extends Application {
 
         app = this;
         super.onCreate();
+        PhoneAlarmReceiver.configure(() -> {
+            final var pairing = new HealthQueryConnectionStore(this).load();
+            return pairing == null ? null : new AlarmConnection(pairing.getServerUrl(), pairing.getDeviceToken());
+        });
         ProcessLifecycleOwner.get().getLifecycle().addObserver(new AppLifecycleObserver());
 
         sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context);

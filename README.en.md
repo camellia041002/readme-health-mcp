@@ -2,9 +2,9 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-ReadMe is a self-hosted, read-only bridge that lets MCP-compatible assistants query health data already stored in Android Health Connect.
+ReadMe is a self-hosted Android bridge. MCP-compatible assistants can read Health Connect data and optionally set one-time alarms in the phone's system Clock.
 
-Download the current Android APK from the [v1.0.5 release](https://github.com/camellia041002/readme-health-mcp/releases/tag/v1.0.5). It upgrades v1.0.4 in place and preserves app data and existing grants.
+Download the Android APK from [GitHub Releases](https://github.com/camellia041002/readme-health-mcp/releases/latest). Existing public installs can upgrade in place.
 
 ```text
 wearable -> vendor health app -> Health Sync -> Health Connect
@@ -22,6 +22,10 @@ wearable -> vendor health app -> Health Sync -> Health Connect
 ```
 
 The Android app also provides a local dashboard and an optional screen-time source. Screen-time access is separate and can be left disabled.
+
+## Phone alarms
+
+Pair your phone with the self-hosted server, enable alarm reception in ReadMe, and connect the assistant to the dedicated HTTPS `/alarm-mcp` endpoint. The public APK includes the same [Android receiver module](android/alarm-receiver/) available for other buildable Android apps. [Setup and protocol guide (Chinese)](docs/PHONE-ALARMS.zh-CN.md)
 
 ## What it can read
 

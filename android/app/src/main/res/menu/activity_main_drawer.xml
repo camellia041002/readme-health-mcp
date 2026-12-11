@@ -4,6 +4,9 @@
     <group
         android:checkableBehavior="single"
         android:id="@+id/applicaction_options">
+        <item android:id="@+id/action_phone_alarms"
+            android:title="@string/readme_clock_history_title"
+            android:icon="@android:drawable/ic_lock_idle_alarm" />
         <item android:id="@+id/action_settings"
             android:title="@string/action_settings"
             android:icon="@drawable/ic_settings" />

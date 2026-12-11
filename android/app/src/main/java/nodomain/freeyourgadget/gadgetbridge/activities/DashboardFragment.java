@@ -437,6 +437,9 @@ public class DashboardFragment extends Fragment implements MenuProvider {
                         finishHealthSnapshotLoad();
                     }
                 });
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                activity.runOnUiThread(this::finishHealthSnapshotLoad);
             } catch (RuntimeException e) {
                 LOG.warn("Could not refresh the Health Connect dashboard");
                 activity.runOnUiThread(this::finishHealthSnapshotLoad);

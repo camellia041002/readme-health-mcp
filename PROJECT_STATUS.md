@@ -1,6 +1,12 @@
 # Project status
 
-Updated: 2026-12-07
+Updated: 2026-12-12
+
+## 2026-12-12 · v1.0.8 Android phone alarms
+
+- The public app includes the optional, read-only phone alarm history and uses the reusable Android module in `android/alarm-receiver/` to receive one-time system-clock requests. Phone alarm delivery and Health Connect synchronization run independently.
+- The self-hosted server binds one paired device to the alarm queue. `/alarm-mcp` assigns an identity to each authorized assistant's credential, deduplicates requests for the same minute, and reports phone handoff and Android confirmation separately. Existing health MCP access stays read-only.
+- Setup, permissions, and Android integration are documented in [手机闹钟](docs/PHONE-ALARMS.zh-CN.md). Backend tests and the Streamable HTTP MCP smoke test cover authentication, delivery, and receipts.
 
 ## 2026-12-07 · v1.0.7 screen-time grouping and sort menu
 

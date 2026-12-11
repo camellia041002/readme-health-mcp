@@ -30,8 +30,11 @@ _RATE_RULES = {
     ("POST", "/mcp/oauth/consent"): "10/minute",
     ("POST", "/mcp"): "120/minute",
     ("POST", "/mcp/"): "120/minute",
+    ("POST", "/alarm-mcp"): "120/minute",
     ("POST", "/api/webhook/health"): "60/minute",
     ("POST", "/api/device-sync/v1/changes"): "120/minute",
+    ("POST", "/api/phone-alarms/v1/commands"): "30/minute",
+    ("POST", "/api/phone-alarms/v1/poll"): "45/minute",
     ("GET", "/api/device-sync/v1/reader-access"): "30/minute",
 }
 _PARSED_RATE_RULES = {key: parse(value) for key, value in _RATE_RULES.items()}

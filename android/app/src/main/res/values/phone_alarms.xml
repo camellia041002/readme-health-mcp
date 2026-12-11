@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readme_clock_link_title">Allow assistants to set Clock alarms</string>
+    <string name="readme_clock_link_summary">ReadMe receives requests in the background. Your system Clock rings.</string>
+    <string name="readme_clock_link_pair_first">Pair ReadMe with your server first.</string>
+    <string name="readme_clock_link_permission">Hand off to Clock in the background</string>
+    <string name="readme_clock_link_permission_summary">Android calls this permission “Display over other apps”.</string>
+    <string name="readme_clock_link_permission_granted">Background handoff permission granted</string>
+    <string name="readme_clock_history_permission_needed">Background handoff needs permission</string>
+    <string name="readme_clock_history_not_configured">Enable this phone in your server’s alarm configuration.</string>
+    <string name="readme_clock_history_title">Phone alarms</string>
+    <string name="readme_clock_history_back">Back</string>
+    <string name="readme_clock_history_settings">Receiver settings</string>
+    <string name="readme_clock_history_checking">Checking receiver…</string>
+    <string name="readme_clock_history_online">Receiver connected</string>
+    <string name="readme_clock_history_offline">Receiver disconnected</string>
+    <string name="readme_clock_history_disabled">Receiver off</string>
+    <string name="readme_clock_history_empty">Requests from your connected assistants appear here.</string>
+    <string name="readme_clock_history_unpaired">Pair this phone to view its alarm requests.</string>
+    <string name="readme_clock_history_unavailable">Could not load requests. Pull down to retry.</string>
+    <string name="readme_clock_history_today">Today</string>
+    <string name="readme_clock_history_tomorrow">Tomorrow</string>
+    <string name="readme_clock_history_yesterday">Yesterday</string>
+    <string name="readme_clock_history_date_pattern" translatable="false">MMM d</string>
+    <string name="readme_clock_history_rings_at">Alarm time %1$s</string>
+    <string name="readme_clock_history_agent">Agent</string>
+    <string name="readme_clock_history_submit_time">Requested at %1$s</string>
+    <string name="readme_clock_history_confirm_time">Requested at %1$s · Confirmed at %2$s</string>
+    <string name="readme_clock_history_confirmed">Clock confirmed</string>
+    <string name="readme_clock_history_handed_off">Sent to Clock</string>
+    <string name="readme_clock_history_pending">Waiting for phone</string>
+    <string name="readme_clock_history_failed">Failed</string>
+    <string name="readme_clock_history_unconfirmed">Unconfirmed</string>
+    <string name="readme_clock_history_cancelled">Closed</string>
+</resources>

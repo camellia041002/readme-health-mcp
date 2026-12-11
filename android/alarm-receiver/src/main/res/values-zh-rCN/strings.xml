@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alarm_channel">手机闹钟</string>
+    <string name="phone_alarm_listening">正在接收手机闹钟请求</string>
+</resources>

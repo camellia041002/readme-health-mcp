@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readme_clock_link_title">允许助手设置系统闹钟</string>
+    <string name="readme_clock_link_summary">ReadMe 在后台接收请求，由系统时钟负责响铃。</string>
+    <string name="readme_clock_link_pair_first">请先将 ReadMe 与自己的服务器配对。</string>
+    <string name="readme_clock_link_permission">允许在后台转交给系统时钟</string>
+    <string name="readme_clock_link_permission_summary">Android 将这项权限称为「在其他应用上层显示」。</string>
+    <string name="readme_clock_link_permission_granted">已允许后台转交</string>
+    <string name="readme_clock_history_permission_needed">需要后台转交权限</string>
+    <string name="readme_clock_history_not_configured">请在自己的服务器上为这台手机启用远程闹钟。</string>
+    <string name="readme_clock_history_title">手机闹钟</string>
+    <string name="readme_clock_history_back">返回</string>
+    <string name="readme_clock_history_settings">接收设置</string>
+    <string name="readme_clock_history_checking">正在检查接收状态…</string>
+    <string name="readme_clock_history_online">后台接收已连接</string>
+    <string name="readme_clock_history_offline">接收暂未连通</string>
+    <string name="readme_clock_history_disabled">后台接收已关闭</string>
+    <string name="readme_clock_history_empty">已连接的助手提交的闹钟会显示在这里。</string>
+    <string name="readme_clock_history_unpaired">连接当前手机后，即可查看闹钟记录。</string>
+    <string name="readme_clock_history_unavailable">暂时读不到记录，下拉重试。</string>
+    <string name="readme_clock_history_today">今天</string>
+    <string name="readme_clock_history_tomorrow">明天</string>
+    <string name="readme_clock_history_yesterday">昨天</string>
+    <string name="readme_clock_history_rings_at">响铃时间 %1$s</string>
+    <string name="readme_clock_history_agent">助手</string>
+    <string name="readme_clock_history_submit_time">%1$s 提交</string>
+    <string name="readme_clock_history_confirm_time">%1$s 提交 · %2$s 确认</string>
+    <string name="readme_clock_history_confirmed">时钟已确认</string>
+    <string name="readme_clock_history_handed_off">已转交时钟</string>
+    <string name="readme_clock_history_pending">等待手机接收</string>
+    <string name="readme_clock_history_failed">设置失败</string>
+    <string name="readme_clock_history_unconfirmed">未确认</string>
+    <string name="readme_clock_history_cancelled">已关闭</string>
+</resources>

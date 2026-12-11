@@ -129,8 +129,8 @@ android {
         minSdk = 23
 
         // Note: always bump BOTH versionCode and versionName!
-        versionName "1.0.7"
-        versionCode 8
+        versionName "1.0.8"
+        versionCode 9
         vectorDrawables.useSupportLibrary = true
         buildConfigField "String", "GIT_HASH_SHORT", "\"${getGitHashShort()}\""
         buildConfigField "String", "GIT_DIRTY_STATUS", "\"${getGitDirtyFlag()}\""
@@ -282,6 +282,7 @@ android {
 }
 
 dependencies {
+    implementation project(':alarm-receiver')
     coreLibraryDesugaring libs.desugar.jdk.libs
 
     implementation libs.androidx.constraintlayout

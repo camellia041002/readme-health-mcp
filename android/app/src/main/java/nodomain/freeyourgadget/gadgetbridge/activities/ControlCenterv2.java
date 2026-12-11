@@ -19,6 +19,8 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.activities;
 
+import io.github.readmehealthmcp.alarm.PhoneAlarmReceiver;
+
 import static nodomain.freeyourgadget.gadgetbridge.model.DeviceService.ACTION_CONNECT;
 
 import android.animation.ValueAnimator;
@@ -399,6 +401,7 @@ public class ControlCenterv2 extends AppCompatActivity
     @Override
     protected void onResume() {
         super.onResume();
+        PhoneAlarmReceiver.startIfEnabled(this);
         handleShortcut(getIntent());
         if (isLanguageInvalid || isThemeInvalid) {
             isLanguageInvalid = false;
@@ -426,6 +429,9 @@ public class ControlCenterv2 extends AppCompatActivity
         } else if (itemId == R.id.action_data_management) {
             final Intent dbIntent = new Intent(this, DataManagementActivity.class);
             startActivity(dbIntent);
+            return false;
+        } else if (itemId == R.id.action_phone_alarms) {
+            startActivity(new Intent(this, PhoneAlarmHistoryActivity.class));
             return false;
         } else if (itemId == R.id.action_reader_access) {
             startActivity(new Intent(this, ReaderAccessActivity.class));
