@@ -4,10 +4,30 @@
 
 ReadMe is a self-hosted Android bridge. MCP-compatible assistants can read Health Connect data and optionally set one-time alarms in the phone's system Clock.
 
-Download the Android APK from [GitHub Releases](https://github.com/camellia041002/readme-health-mcp/releases/latest). Existing public installs can upgrade in place.
+## Quick start
+
+**Find a recent record on the phone first.** Open Health Connect and check the date and source of a step count or heart rate reading. If no record appears, start with [wearable sync](docs/SETUP.md#source) before setting up a server.
+
+1. **Install ReadMe.** Under Assets on the [latest release](https://github.com/camellia041002/readme-health-mcp/releases/latest), choose `ReadMe-v*.apk`. The `.sha256` file is a checksum. Existing public installs can upgrade in place.
+2. **Choose a starting point.** Both the phone and your assistant need access to your HTTPS address. Choose a client that supports remote MCP over Streamable HTTP.
+
+| Current setup | Next step |
+| --- | --- |
+| First installation with a web dashboard | [Deploy with Docker](docs/SETUP.md#deploy) on a cloud host or a local computer with an HTTPS tunnel |
+| Backend only, no web dashboard | [Pair and create read-only credentials from a terminal](server/examples/backend-only/README.en.md) |
+| The HealthQuery dashboard opens | [Pair your phone](docs/SETUP.md#pair) |
+| Phone uploads already work | [Connect Codex, Claude Code, Hermes or another MCP client](docs/SETUP.md#clients) |
+
+With the dashboard, open **Devices → Generate enrollment → Copy link** in your phone browser. Paste the whole link into **Pair with HealthQuery** in ReadMe, turn on **Enable upload** and tap **Upload now**.
+
+**Check the result.** Ask your assistant for the record you picked. Compare its timestamp and value, then look for the query in ReadMe’s access history. [Look up an error](docs/SETUP.md#errors).
+
+Only want phone alarms? See the [alarm setup guide](docs/PHONE-ALARMS.zh-CN.md). No health permissions are needed.
+
+## Data flow
 
 ```text
-wearable -> vendor health app -> Health Sync -> Health Connect
+wearable -> vendor app -> Health Sync (optional) -> Health Connect
                                               |
                                               v
                                       ReadMe Android app
@@ -72,18 +92,6 @@ This public repository is a sanitized release snapshot assembled from separate p
 development sources. Private development remains the source of truth and may move ahead between public releases.
 The public tree contains only generic self-hosting interfaces and examples; production domains, credentials,
 private reader names, databases, screenshots and deployment logs are not copied here.
-
-## Quick start
-
-Running the backend without a dashboard? Use the [backend-only guide](server/examples/backend-only/README.en.md) to generate a phone pairing link and a read-only MCP credential from the terminal.
-
-1. Deploy the server using `server/docker-compose.example.yml` and an HTTPS domain.
-2. Install the APK from this repository's Releases page, or build `android/` yourself.
-3. In the server dashboard, generate a device enrollment QR and scan it in ReadMe.
-4. Grant only the Health Connect record types you want to share. At least one category is enough; ungranted categories are neither read nor uploaded.
-5. Create a named, read-only MCP credential for each assistant.
-
-See [the full setup guide](docs/SETUP.md) before exposing the server to the internet.
 
 ## Automatic sync
 

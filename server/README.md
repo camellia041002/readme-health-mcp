@@ -6,7 +6,7 @@ This monorepo is a hard fork of [nikira-studio/healthquery](https://github.com/n
 
 ## What is here
 
-- `android/`: a deliberately tiny Health Connect companion. It requests ten approved activity, sleep, heart, oxygen, and exercise record types, scans a one-time server QR, stores its device credential with Android Keystore, and runs snapshot/change-token synchronization through WorkManager on a user-selectable daily-to-weekly schedule.
+- `android/`: legacy companion retained for provenance. For ReadMe, use the [root Android app](../android/).
 - `backend/`: the original FastAPI/SQLite HealthQuery backend, extended with device enrollment, lossless raw records, idempotent update/deletion batches, normalized dashboard projections, MCP credentials, audit history, and guarded SQL.
 - `frontend/`: the original React dashboard plus Data & Sync, Devices, QR enrollment, and MCP Access management.
 - `healthquery_client/`: the original reusable Python client and stdio MCP compatibility path.
@@ -23,11 +23,13 @@ The existing HealthQuery tables remain as indexed projections for its dashboards
 
 ## Run the server
 
+From `server/` in a fresh checkout, use Bash with a terminal, Docker Compose v2, Python 3 and either `uv` or Python's `pwdlib[argon2]` package. [Full walkthrough](../docs/SETUP.md#deploy)
+
 ```bash
 cp .env.example .env
 # Edit .env: replace health.example.com in PUBLIC_URL, ALLOWED_HOSTS, CORS,
 # and both MCP URLs with the one HTTPS origin you control.
-./scripts/generate-secrets.sh
+bash scripts/generate-secrets.sh
 cp docker-compose.example.yml docker-compose.yml
 docker compose up -d --build
 ```
@@ -59,7 +61,7 @@ Browser access uses the owner password configured through the Docker secret. Bro
 
 Running the backend without the dashboard? The [command-line example](examples/backend-only/README.en.md) covers pairing links, read-only MCP tokens and Host validation. [中文教程](examples/backend-only/README.md)
 
-Use the repository-level `android/` ReadMe app, not the legacy optional client retained under `server/android/` for upstream provenance. Open the Web UI, choose **Devices → Generate enrollment**, then scan the QR in ReadMe and grant only the Health Connect categories you want to share. See [`../docs/SETUP.md`](../docs/SETUP.md) for the supported end-to-end workflow, including optional screen-time access.
+Install [ReadMe from Releases](https://github.com/camellia041002/readme-health-mcp/releases/latest) or build the repository-level `android/` app. The separate `server/android/` client is a legacy project. Choose **Devices → Generate enrollment → Copy link**. In ReadMe, paste the full link into **Settings → External Integrations → Self-hosted health sync → Pair with HealthQuery** within five minutes. For health data, grant access to your chosen Health Connect categories, turn on **Enable upload** and tap **Upload now**. [Full instructions](../docs/SETUP.md#pair)
 
 ### Minimal Caddy example
 

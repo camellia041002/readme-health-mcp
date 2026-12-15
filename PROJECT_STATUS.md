@@ -2,6 +2,11 @@
 
 Updated: 2026-12-16
 
+## 2026-12-16 · First installation guide
+
+- Added entry points for Docker, an existing backend and an already paired phone. The guides cover the Bash prerequisites, HTTPS routing, read-only MCP clients and per-step checks.
+- The current Android app accepts a one-time link. Health uploads require **Enable upload**. No new APK or service changes are needed.
+
 ## 2026-12-16 · Backend-only setup example
 
 - Added [纯后端接入](server/examples/backend-only/README.md) and an [English guide](server/examples/backend-only/README.en.md) for pairing and read-only MCP access without the web dashboard.

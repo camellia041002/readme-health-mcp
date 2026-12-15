@@ -15,7 +15,7 @@ ReadMe 的手机闹钟与健康同步共用服务器配对。健康上传由 And
 ## 安装带闹钟的 ReadMe
 
 1. 从 [GitHub Releases](https://github.com/camellia041002/readme-health-mcp/releases/latest) 下载公开版 APK。手机需要 Android 以及能接收标准闹钟指令的系统时钟。
-2. 按 [服务器安装说明](SETUP.zh-CN.md) 部署本仓库的 `server/`，配置手机可访问的 HTTPS 地址。登录服务器网页，生成 Android 配对二维码，在 ReadMe 上完成配对。
+2. 按 [服务器安装说明](SETUP.zh-CN.md) 部署本仓库的 `server/`，配置手机可访问的 HTTPS 地址。按[手机配对说明](SETUP.zh-CN.md#pair)复制并粘贴配对链接。只用闹钟时，配对成功即可，不必启用健康上传。
 3. 在登录状态下打开自己服务器的 `/api/devices`，从已配对手机的记录复制 `device_id`。当前部署选择一台接收手机，可给多位助手单独授权。
 4. 在服务器上生成助手凭据。把下面的名称改成你自己的助手标识，每个标识使用英文字母、数字、点、横杠或下划线。
 

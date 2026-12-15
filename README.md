@@ -4,10 +4,30 @@
 
 ReadMe 是一套自托管的 Android 数据桥，让支持 MCP 的助手读取 Health Connect 中已有的健康数据，也可以为手机设置一次性系统闹钟。
 
-Android 安装包可从 [GitHub Releases](https://github.com/camellia041002/readme-health-mcp/releases/latest) 下载。已有公开版可覆盖升级，应用数据与已授予权限会保留。
+## 快速开始
+
+**先在手机里找一条今天的记录。** 打开 Android 的 Health Connect（健康数据共享），查看步数或心率，确认日期和来源。能看到就可以继续。没有记录时先按[手环同步说明](docs/SETUP.zh-CN.md#source)处理，暂时不用搭服务器。
+
+1. **装手机端。** 到 [Releases](https://github.com/camellia041002/readme-health-mcp/releases/latest) 的 Assets 下载 `ReadMe-v*.apk`。`.sha256` 用于校验。更新已有公开版可直接覆盖安装。
+2. **选一个入口。** 手机和小机都需要能访问你自己的 HTTPS 地址。小机使用支持远程 MCP（Streamable HTTP）的客户端。
+
+| 你现在的情况 | 从这里开始 |
+| --- | --- |
+| 第一次搭建，想用网页管理设备 | [Docker 完整部署](docs/SETUP.zh-CN.md#deploy)，可用云服务器，也可用本地电脑加 HTTPS 穿透 |
+| 只运行后端，没有网页看板 | [命令行配对和创建只读凭据](server/examples/backend-only/README.md) |
+| 已经能打开 HealthQuery 网页 | [连接手机](docs/SETUP.zh-CN.md#pair) |
+| 手机已经上传成功 | [接入 Codex、Claude Code、Hermes 或其他 MCP 客户端](docs/SETUP.zh-CN.md#clients) |
+
+有看板时，在手机浏览器点 **Devices → Generate enrollment → Copy link**。把完整链接粘到 ReadMe 的「连接 HealthQuery」，打开「启用上传」并点「立即上传」。
+
+**怎么知道搭好了？** 请小机查询刚才那条记录，核对时间和数值，再看 ReadMe 的「谁看过」。遇到报错可[按提示查原因](docs/SETUP.zh-CN.md#errors)。
+
+只想设置手机闹钟？直接看[闹钟接入](docs/PHONE-ALARMS.zh-CN.md)，无需健康数据权限。
+
+## 数据怎么走
 
 ```text
-手环或手表 → 官方健康 App → Health Sync → Health Connect
+手环或手表 → 官方健康 App → Health Sync（按需）→ Health Connect
                                                │
                                                ▼
                                       ReadMe Android App
@@ -76,18 +96,6 @@ Android 客户端集中支持 Health Connect 1.1.0 中的 41 类标准健康记�
 本仓库是由手机端和服务端两个私人开发主线抽取、脱敏并组合而成的公开发布快照。私库始终保存
 最新完整源码，公开版可以在两次正式发布之间暂时晚于私库。公开仓库只保留自托管需要的通用
 接口和示例，不包含真实生产域名、凭据、私人读取者名称、数据库、私人截图或部署日志。
-
-## 快速开始
-
-只在电脑上跑了后端，找不到配对二维码？看[纯后端接入教程](server/examples/backend-only/README.md)，用命令生成手机配对链接和小机的只读凭据。
-
-1. 使用 `server/docker-compose.example.yml` 和自己的 HTTPS 域名部署服务端。
-2. 从 Releases 安装 APK，或者自行构建 `android/`。
-3. 在服务端看板生成设备接入二维码，然后使用 ReadMe 扫描。
-4. 只授权你愿意共享的 Health Connect 数据类型；至少授权一类即可使用，未授权类别不会被读取或上传。
-5. 为每一只小机创建独立、只读的 MCP 凭据。
-
-将服务端暴露到互联网前，请先阅读[完整安装说明](docs/SETUP.zh-CN.md)。
 
 ## 自动同步
 

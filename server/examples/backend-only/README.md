@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-已经能通过自己的 HTTPS 域名访问后端，但没有网页看板？按下面两步连接手机和小机。用 Docker 完整部署且能打开看板的读者，直接在「设备」里生成二维码即可。**已经能上传数据的手机可以跳过第一步。**
+已经能通过自己的 HTTPS 域名访问后端，但没有网页看板？按下面两步连接手机和小机。用 Docker 完整部署且能打开看板的读者，按[看板配对步骤](../../../docs/SETUP.zh-CN.md#pair)复制链接即可。**已经能上传数据的手机可以跳过第一步。**
 
 <details>
 <summary>还没启动后端？从全新仓库启动纯后端（Bash，Python 3.11）</summary>
@@ -50,9 +50,9 @@ bash scripts/generate-secrets.sh
 python backend_only.py https://health.example.com
 ```
 
-在提示后输入 HealthQuery 管理员密码，输入时不会显示。复制输出中从 `https://` 开始的完整链接，保留末尾的 `#token=…`，粘到 ReadMe 的「连接 HealthQuery」。链接 **5 分钟内有效，只能使用一次**。过期就重新运行上面的命令。
+在提示后输入 HealthQuery 管理员密码，输入时不会显示。复制输出中从 `https://` 开始的完整链接，保留末尾的 `#token=…`，粘到 ReadMe 的「设置 → 外部集成 → 自托管健康同步 → 连接 HealthQuery」。链接 **5 分钟内有效，只能使用一次**。过期就重新运行上面的命令。
 
-授权你想同步的类别，点「立即同步」。选一条 Health Connect 中已有的记录，记下日期和类型，稍后用于核对。
+看到「HealthQuery 配对成功」后，在 Health Connect 给 ReadMe 授权你愿意分享的类别。回到「自托管健康同步」，**打开「启用上传」，再点「立即上传」**。记下一条已授权记录的日期和类型，稍后用于核对。
 
 ## 2. 让小机查询
 

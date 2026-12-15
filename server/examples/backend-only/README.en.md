@@ -2,7 +2,7 @@
 
 [简体中文](README.md)
 
-Use this example if your backend is reachable over HTTPS and you have no web dashboard. With the full Docker deployment, you can use the QR code in **Devices**. **If your phone already uploads records, skip to step 2.**
+Use this example if your backend is reachable over HTTPS and you have no web dashboard. With the full Docker deployment, follow the [dashboard pairing steps](../../../docs/SETUP.md#pair) to copy the link. **If your phone already uploads records, skip to step 2.**
 
 <details>
 <summary>Starting from a fresh checkout? Run the backend alone with Bash and Python 3.11</summary>
@@ -50,9 +50,9 @@ Replace `health.example.com` with your HTTPS hostname. Your phone must be able t
 python backend_only.py https://health.example.com
 ```
 
-At the prompt, enter your HealthQuery administrator password. Typing is hidden. Copy the entire link starting with `https://`, including the final `#token=…`, into **Pair with HealthQuery** in ReadMe. It is **valid for five minutes and one use**. Run the command again if it expires.
+At the prompt, enter your HealthQuery administrator password. Typing is hidden. Copy the entire link starting with `https://`, including the final `#token=…`, into **Settings → External Integrations → Self-hosted health sync → Pair with HealthQuery** in ReadMe. It is **valid for five minutes and one use**. Run the command again if it expires.
 
-Grant access to the categories you want to share and tap **Sync now**. Pick a record in Health Connect and note its date and type for verification.
+Once pairing succeeds, grant ReadMe access to the categories you want to share in Health Connect. Return to **Self-hosted health sync**, turn on **Enable upload**, then tap **Upload now**. Note the date and type of one authorized record for verification.
 
 ## 2. Connect an MCP client
 
