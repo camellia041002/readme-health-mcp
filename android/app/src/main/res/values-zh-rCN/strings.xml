@@ -98,7 +98,7 @@
     <string name="heartbeat_upload_status">云端：%1$s</string>
     <string name="heartbeat_upload_never">云端：尚未上传</string>
     <string name="heartbeat_retention_unknown">数据来源：Health Connect</string>
-    <string name="heartbeat_data_latest">数据来源：Health Connect · 最近读取至 %1$s</string>
+    <string name="heartbeat_data_latest">Health Connect · 最近心率 %1$s</string>
     <string name="reader_access_title">谁看过</string>
     <string name="reader_access_loading">正在读取访问记录…</string>
     <string name="reader_access_empty">还没有读取记录</string>
@@ -4372,9 +4372,20 @@
     <string name="pref_selfhosted_health_enabled">启用上传</string>
     <string name="pref_selfhosted_health_url_title">连接 HealthQuery</string>
     <string name="pref_selfhosted_health_url_summary">粘贴由 HealthQuery 服务器生成的一次性配对链接</string>
-    <string name="healthquery_pairing_invalid">这不是有效的 HealthQuery 配对链接</string>
+    <string name="healthquery_pairing_invalid">链接格式有误。请从 HealthQuery 复制完整配对链接，保留 /pair/android#token= 后的内容。公网地址要用 HTTPS。</string>
+    <string name="healthquery_pairing_pending">正在连接 HealthQuery…</string>
+    <string name="healthquery_pairing_dns">手机找不到服务器域名。请在这台手机的浏览器里打开服务器的 /api/health，检查域名和网络。</string>
+    <string name="healthquery_pairing_timeout">等待服务器回应超时。在这台手机上打开服务器的 /api/health，确认能看到正常响应。</string>
+    <string name="healthquery_pairing_tls">HTTPS 安全连接失败。请检查服务器证书、访问域名和手机时间。</string>
+    <string name="healthquery_pairing_network">手机未能完成连接。先用手机浏览器访问服务器的 /api/health，确认地址、端口和网络可用。</string>
+    <string name="healthquery_pairing_host">服务器拒绝了域名（400）。请核对代理转发的 Host 和服务器的 HEALTHQUERY_ALLOWED_HOSTS。</string>
+    <string name="healthquery_pairing_expired">配对链接无效、已过期或已使用（401）。请生成新链接，完整复制后配对一次。</string>
+    <string name="healthquery_pairing_http">配对接口返回 HTTP %1$d。请检查代理是否把 /api/device-enrollment/exchange 转发给 HealthQuery。</string>
+    <string name="healthquery_pairing_response">收到了回应，但缺少有效的设备凭据。请检查配对接口是否返回了网页或不兼容的数据。</string>
+    <string name="healthquery_pairing_storage">服务器已接受配对，手机未能保存凭据。请检查手机存储空间和系统密钥服务，再生成新链接。</string>
+    <string name="healthquery_pairing_store_read">无法读取手机上的加密凭据。请检查系统密钥服务。</string>
+    <string name="healthquery_pairing_upload_off">已配对，上传尚未开启。需要同步数据时，打开「启用上传」并点「立即上传」。仅用闹钟可跳过。</string>
     <string name="healthquery_pairing_success">HealthQuery 配对成功</string>
-    <string name="healthquery_pairing_failed">HealthQuery 配对失败或链接已过期</string>
     <string name="pref_selfhosted_health_token_title">访问令牌</string>
     <string name="pref_selfhosted_health_token_set">已设置</string>
     <string name="pref_selfhosted_health_token_not_set">未设置</string>

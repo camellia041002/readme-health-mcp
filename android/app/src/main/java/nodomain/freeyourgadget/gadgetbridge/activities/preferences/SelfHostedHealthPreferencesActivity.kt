@@ -52,6 +52,9 @@ import nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthQueryConnecti
 import nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthQueryHistoryImport
 import nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthQueryImportPreview
 import nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthQueryPayloadMapper
+import nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthQueryPairingFlow
+import nodomain.freeyourgadget.gadgetbridge.util.healthquery.PairingFailure
+import nodomain.freeyourgadget.gadgetbridge.util.healthquery.PairingIssue
 import nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthQueryPairingParser
 import nodomain.freeyourgadget.gadgetbridge.util.healthquery.HealthQueryTransport
 import java.time.LocalDate
@@ -210,25 +213,36 @@ class SelfHostedHealthPreferencesActivity : AbstractSettingsActivityV2() {
                 val raw = (newValue as? String).orEmpty()
                 val pairing = runCatching { HealthQueryPairingParser.parse(raw) }.getOrNull()
                 if (pairing == null) {
-                    GB.toast(requireContext(), R.string.healthquery_pairing_invalid, Toast.LENGTH_SHORT, GB.ERROR)
+                    showPairingMessage(getString(R.string.healthquery_pairing_invalid))
                     return@setOnPreferenceChangeListener false
                 }
                 val appContext = requireContext().applicationContext
+                urlPref.isEnabled = false
+                urlPref.summary = getString(R.string.healthquery_pairing_pending)
                 Thread {
-                    val serverUrl = runCatching {
-                        val connection = HealthQueryTransport(appContext).exchange(
+                    val failure = HealthQueryPairingFlow.connect(
+                        exchange = { HealthQueryTransport(appContext).exchange(
                             pairing, "Android ${Build.MODEL}", BuildConfig.VERSION_NAME
-                        )
-                        HealthQueryConnectionStore(appContext).save(connection)
+                        ) },
+                        save = { HealthQueryConnectionStore(appContext).save(it) }
+                    )
+                    if (failure == null) {
                         GBApplication.getPrefs().preferences.edit()
                             .remove(GBPrefs.SELF_HOSTED_HEALTH_URL)
                             .remove(GBPrefs.SELF_HOSTED_HEALTH_TOKEN)
                             .apply()
-                        connection.serverUrl
-                    }.getOrNull()
+                    }
                     activity?.runOnUiThread {
+                        if (!isAdded || view == null) return@runOnUiThread
+                        urlPref.isEnabled = true
                         updateUrlSummary()
-                        GB.toast(requireContext(), if (serverUrl != null) R.string.healthquery_pairing_success else R.string.healthquery_pairing_failed, Toast.LENGTH_SHORT, if (serverUrl != null) GB.INFO else GB.ERROR)
+                        if (failure != null) {
+                            showPairingMessage(pairingMessage(failure))
+                        } else if (!GBApplication.getPrefs().getBoolean(GBPrefs.SELF_HOSTED_HEALTH_ENABLED, false)) {
+                            showPairingMessage(getString(R.string.healthquery_pairing_upload_off))
+                        } else {
+                            GB.toast(requireContext(), R.string.healthquery_pairing_success, Toast.LENGTH_SHORT, GB.INFO)
+                        }
                     }
                 }.start()
                 false
@@ -236,9 +250,34 @@ class SelfHostedHealthPreferencesActivity : AbstractSettingsActivityV2() {
             updateUrlSummary()
         }
 
+        private fun showPairingMessage(message: String) {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.pref_selfhosted_health_url_title)
+                .setMessage(message)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+        }
+
+        private fun pairingMessage(error: PairingFailure): String = when (error.issue) {
+            PairingIssue.DNS -> getString(R.string.healthquery_pairing_dns)
+            PairingIssue.TIMEOUT -> getString(R.string.healthquery_pairing_timeout)
+            PairingIssue.TLS -> getString(R.string.healthquery_pairing_tls)
+            PairingIssue.NETWORK -> getString(R.string.healthquery_pairing_network)
+            PairingIssue.HOST -> getString(R.string.healthquery_pairing_host)
+            PairingIssue.EXPIRED -> getString(R.string.healthquery_pairing_expired)
+            PairingIssue.HTTP -> getString(R.string.healthquery_pairing_http, error.status)
+            PairingIssue.RESPONSE -> getString(R.string.healthquery_pairing_response)
+            PairingIssue.STORAGE -> getString(R.string.healthquery_pairing_storage)
+        }
+
         private fun updateUrlSummary() {
             findPreference<EditTextPreference>(GBPrefs.SELF_HOSTED_HEALTH_URL)?.let { preference ->
-                val connection = HealthQueryConnectionStore(requireContext()).load()
+                if (!preference.isEnabled) return@let
+                val connection = runCatching { HealthQueryConnectionStore(requireContext()).load() }
+                    .getOrElse {
+                        preference.summary = getString(R.string.healthquery_pairing_store_read)
+                        return@let
+                    }
                 preference.text = ""
                 preference.summary = connection?.serverUrl ?: getString(R.string.pref_selfhosted_health_url_summary)
             }

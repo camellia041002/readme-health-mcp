@@ -149,6 +149,8 @@ Ask your assistant for the steps on the date you picked and the time of the reco
 | `Permission denied` or missing `pwdlib` | From `server/`, use `bash scripts/generate-secrets.sh`. If dependencies are missing, complete the Python setup above first. |
 | The helper refuses to overwrite secrets | Keep `secrets/`. Check the existing deployment directory and skip generating secrets when updating. |
 | HTTPS unreachable or 502 | Check `docker compose ps`. The default same-host proxy target is `127.0.0.1:3135`. Open the HTTPS hostname on the phone. |
+| Pairing stopped (v1.0.9+) | Follow the dialog. Check DNS or TLS on the phone, Host forwarding for a rejected host, or proxy routing to `/api/device-enrollment/exchange` for unexpected responses. Generate a fresh link for an expired or used link. If pairing was accepted but saving failed, check local storage and keystore before generating a new link. |
+| Upload looks recent but a record is old | Check the date on the corresponding card. The dashboard source line shows the heart rate timestamp only. Compare the same metric in Health Connect and in the assistant. |
 | No scanner or pairing failed | Use **Copy link** and paste a fresh link including `#token=…` into **Pair with HealthQuery**. Verify `/api/health` on the phone. |
 | Paired but Devices shows `Never synced` | Grant at least one category with data, turn on **Enable upload** and tap **Upload now**. |
 | `401 Unauthorized` | Use the administrator password for the dashboard. For MCP, check OAuth or the read-only PAT. Include `Bearer` only once. |

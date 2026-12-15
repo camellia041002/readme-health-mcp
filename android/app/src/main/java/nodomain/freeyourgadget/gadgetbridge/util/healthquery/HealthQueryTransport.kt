@@ -31,17 +31,11 @@ class HealthQueryTransport(context: Context) {
         require(HealthQueryPairingParser.isAllowedServerUrl(pairing.serverUrl))
         val body = JSONObject().put("token", pairing.enrollmentToken)
             .put("device_name", deviceName).put("app_version", appVersion).toString()
-        val response = postJsonWithRetry(
-            pairing.serverUrl + "/api/device-enrollment/exchange",
-            body,
-            emptyMap()
+        // A lost response may already have consumed the single-use link.
+        val response = postJson(
+            pairing.serverUrl + "/api/device-enrollment/exchange", body, emptyMap()
         )
-        if (response.code !in 200..299) throw IOException("enrollment_${category(response.code)}")
-        val responseJson = JSONObject(response.body)
-        val token = responseJson.optString("device_token").ifBlank { responseJson.optString("token") }
-        val deviceId = responseJson.optString("device_id")
-        require(token.isNotBlank() && deviceId.isNotBlank()) { "invalid_enrollment_response" }
-        return HealthQueryConnection(pairing.serverUrl, token, deviceId)
+        return HealthQueryPairingFlow.decode(pairing.serverUrl, response.code, response.body)
     }
 
     fun upload(connection: HealthQueryConnection, requestBody: JSONObject): HealthQueryTransportResult {

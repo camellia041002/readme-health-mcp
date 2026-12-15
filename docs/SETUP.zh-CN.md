@@ -148,11 +148,16 @@ mcp_servers:
 | 已有密钥，脚本拒绝覆盖 | 保留原有 `secrets/`。回到原部署目录核对文件，更新时跳过生成密钥这一步。 |
 | HTTPS 页面打不开或 502 | 检查 `docker compose ps`。同机代理默认转到 `127.0.0.1:3135`，手机应访问 HTTPS 域名。 |
 | 找不到扫码入口，或提示配对失败 | 网页点 **Copy link**，在「连接 HealthQuery」粘贴包含 `#token=…` 的新链接。检查手机能否打开 `/api/health`。 |
+| 提示域名找不到、等待超时或 HTTPS 失败 | 在同一台手机上访问自己的 https://health.example.com/api/health（换成自己的域名）。依次确认域名、网络和证书，不要关闭证书校验。 |
+| 提示链接无效、过期或已使用 | 重新生成配对链接，只提交一次。网络中断后旧链接可能已被服务器使用。 |
+| 提示服务器拒绝了域名 | 检查下方 Host 一行。仅凭状态码无法确认原因。 |
+| 提示配对接口返回 HTTP 状态码，或响应缺少凭据 | 检查代理是否把 POST 到 `/api/device-enrollment/exchange` 送到后端，排除跳转和额外登录页。 |
+| 提示手机未能保存凭据 | 服务器可能已有这台设备。先检查手机空间和系统密钥服务，恢复后再生成链接，不要清除应用数据。 |
 | 已配对，Devices 仍是 `Never synced` | 给 ReadMe 授权一类有数据的记录，打开「启用上传」，点「立即上传」。 |
 | `401 Unauthorized` | 登录看板时用管理员密码。连接 MCP 时检查 OAuth 授权或只读 PAT，避免重复填 `Bearer`。 |
 | `403 Invalid Origin` | 核对请求携带的 Origin 和服务器的允许来源。只添加你信任的具体来源。 |
 | `421 Invalid Host header` 或 `400 Invalid host header` | 检查代理是否保留了原始 Host，以及 `HEALTHQUERY_ALLOWED_HOSTS` 是否包含该主机名。参见[主机列表说明](../server/examples/backend-only/README.md#核对-host)。 |
-| 上传时间刚刚更新，数据还是旧的 | 上传时间与测量时间不同。按下方的两段同步顺序核对。 |
+| 上传时间刚刚更新，数据还是旧的 | 云端时间表示上传。v1.0.9 的「最近心率」和旧版的「最近读取至」都只显示心率时间。请核对目标指标自己的卡片，再按下方的两段顺序核对。 |
 
 Docker 用户改完 `.env` 后，在原 `server/` 目录运行 `docker compose up -d` 加载新配置。保留原数据库、密钥和手机配对。
 

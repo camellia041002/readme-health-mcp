@@ -2,6 +2,10 @@
 
 Updated: 2026-12-16
 
+## 2026-12-16 · v1.0.9 (10) pairing diagnostics
+
+Pairing separates link, connection, response and storage failures. One enrollment attempt avoids resending a single-use link on a lost response. The dashboard labels the heart rate timestamp. Server API, permissions, alarms and upload protocol are unchanged. See [release notes](CHANGELOG.md).
+
 ## 2026-12-16 · First installation guide
 
 - Added entry points for Docker, an existing backend and an already paired phone. The guides cover the Bash prerequisites, HTTPS routing, read-only MCP clients and per-step checks.
