@@ -79,6 +79,8 @@ Android 客户端集中支持 Health Connect 1.1.0 中的 41 类标准健康记�
 
 ## 快速开始
 
+只在电脑上跑了后端，找不到配对二维码？看[纯后端接入教程](server/examples/backend-only/README.md)，用命令生成手机配对链接和小机的只读凭据。
+
 1. 使用 `server/docker-compose.example.yml` 和自己的 HTTPS 域名部署服务端。
 2. 从 Releases 安装 APK，或者自行构建 `android/`。
 3. 在服务端看板生成设备接入二维码，然后使用 ReadMe 扫描。

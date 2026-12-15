@@ -16,6 +16,8 @@ ReadMe 不会通过蓝牙直接管理手环，也不读取厂商账号的非公�
 
 ## 2. 部署服务器
 
+下方的 Docker 方式自带网页看板，适合扫码配对。只运行后端、没有看板时，可按[纯后端接入教程](../server/examples/backend-only/README.md)完成第 2 至 4 步，里面也有 MCP 返回 421 的排查方法。
+
 ```bash
 cd server
 cp .env.example .env

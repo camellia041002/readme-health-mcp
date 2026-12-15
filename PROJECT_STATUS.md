@@ -1,6 +1,11 @@
 # Project status
 
-Updated: 2026-12-12
+Updated: 2026-12-16
+
+## 2026-12-16 · Backend-only setup example
+
+- Added [纯后端接入](server/examples/backend-only/README.md) and an [English guide](server/examples/backend-only/README.en.md) for pairing and read-only MCP access without the web dashboard.
+- Verified one-time link exchange, synthetic upload, MCP query and credential revocation against an isolated backend. The example uses existing APIs and requires no server or APK update.
 
 ## 2026-12-12 · v1.0.8 Android phone alarms
 

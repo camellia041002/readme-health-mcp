@@ -57,6 +57,8 @@ Browser access uses the owner password configured through the Docker secret. Bro
 
 ## Pair ReadMe Android
 
+Running the backend without the dashboard? The [command-line example](examples/backend-only/README.en.md) covers pairing links, read-only MCP tokens and Host validation. [中文教程](examples/backend-only/README.md)
+
 Use the repository-level `android/` ReadMe app, not the legacy optional client retained under `server/android/` for upstream provenance. Open the Web UI, choose **Devices → Generate enrollment**, then scan the QR in ReadMe and grant only the Health Connect categories you want to share. See [`../docs/SETUP.md`](../docs/SETUP.md) for the supported end-to-end workflow, including optional screen-time access.
 
 ### Minimal Caddy example

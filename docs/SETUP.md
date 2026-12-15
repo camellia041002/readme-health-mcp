@@ -16,6 +16,8 @@ It keeps the vendor app unchanged and adds a read-only route beside Health Conne
 
 ## 2. Deploy the server
 
+The Docker setup below includes the dashboard for QR pairing. Without a dashboard, follow the [backend-only guide](../server/examples/backend-only/README.en.md) for steps 2 through 4, including troubleshooting for MCP HTTP 421 errors.
+
 ```bash
 cd server
 cp .env.example .env

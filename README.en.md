@@ -75,6 +75,8 @@ private reader names, databases, screenshots and deployment logs are not copied 
 
 ## Quick start
 
+Running the backend without a dashboard? Use the [backend-only guide](server/examples/backend-only/README.en.md) to generate a phone pairing link and a read-only MCP credential from the terminal.
+
 1. Deploy the server using `server/docker-compose.example.yml` and an HTTPS domain.
 2. Install the APK from this repository's Releases page, or build `android/` yourself.
 3. In the server dashboard, generate a device enrollment QR and scan it in ReadMe.
